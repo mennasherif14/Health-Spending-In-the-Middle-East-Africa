@@ -1,0 +1,8 @@
+alias,iso3,reason
+Ivory Coast,CIV,English exonym; WB uses Côte d'Ivoire and WHO Cote d'Ivoire (fuzzy score 0.545 too low)
+Laos,LAO,Short form; WB Lao PDR / WHO Lao People's Democratic Republic (fuzzy score 0.545 tied with Lebanon)
+Federated States of Micronesia,FSM,Word order differs from WB Micronesia Fed. Sts. / WHO Micronesia (Federated States of)
+Nauru,NRU,WB and WHO both publish the endonym Naoero
+Palestine,PSE,WB West Bank and Gaza / WHO occupied Palestinian territory including east Jerusalem
+Russia,RUS,Short form of Russian Federation (fuzzy score 0.615 to Tunisia is meaningless)
+South Korea,KOR,WB Korea Rep. / WHO Republic of Korea; fuzzy best was South Africa (0.696) which is WRONG

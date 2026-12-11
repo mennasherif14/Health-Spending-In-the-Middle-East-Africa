@@ -1,0 +1,7 @@
+source_name,decision,iso3,reviewer_note
+Brunei,accept,BRN,"Fuzzy best candidate Burundi (0.769) is WRONG; correct country is Brunei Darussalam (BRN)"
+Cape Verde,accept,CPV,Former English name of Cabo Verde; fuzzy candidate correct
+Czech Republic,accept,CZE,Former short name of Czechia; fuzzy candidate correct
+DR Congo,accept,COD,"Fuzzy best candidate Congo, Rep. (COG) is WRONG; DR Congo is the Democratic Republic of the Congo (COD)"
+Turkey,accept,TUR,Türkiye is the current official name; fuzzy candidate correct
+Venezuela,accept,VEN,WB Venezuela RB; fuzzy candidate correct
