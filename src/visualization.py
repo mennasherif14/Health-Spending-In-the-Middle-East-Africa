@@ -37,13 +37,18 @@ def _finish(fig, path, source_note):
 
 
 def fig1_egypt_neighbours(panel: pd.DataFrame, countries: list[str], col: str, base: int, path) -> pd.DataFrame:
-    d = panel[panel["iso3"].isin(countries)]
+    d = panel[panel["iso3"].isin(countries) & panel[col].notna()]
+    missing = [c for c in countries if c not in set(d["iso3"])]
+    if missing:
+        log.warning("Figure 1: %s not in the panel (outside scope or no spending data) - not drawn", missing)
+    if d.empty:
+        raise ValueError(f"Figure 1: none of {countries} has spending data in scope - change scope.focus_country/neighbours")
     wide = d.pivot(index="year", columns="country_name", values=col)
     order = [panel.loc[panel["iso3"] == c, "country_name"].iloc[0] for c in countries if c in set(d["iso3"])]
     wide = wide[order]
     fig, ax = plt.subplots(figsize=(9, 5.2))
     wide.plot(ax=ax, color=SERIES[:len(order)], linewidth=2, style=["-o", "-s", "-^", "-D", "-v", "-P"], markersize=4)
-    ax.set_title(f"Health spending per person, Egypt and 5 neighbours, {wide.index.min()}-{wide.index.max()}")
+    ax.set_title(f"Health spending per person, {order[0]} and {len(order) - 1} neighbours, {wide.index.min()}-{wide.index.max()}")
     ax.set_xlabel("Year")
     ax.set_ylabel(f"Current health expenditure per person (constant {base} US$)")
     ax.legend(title=None, ncols=3, loc="upper left")

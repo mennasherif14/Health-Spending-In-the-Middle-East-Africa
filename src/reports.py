@@ -289,8 +289,8 @@ ISO3 codes only in World Bank: {st['iso3_only_in_left'] or 'none'}; only in WHO:
 | World Bank only | {st['left_only']} |
 | WHO only | {st['right_only']} |
 
-Every in-scope country-year 2000-2023 is present in both sources because life expectancy and under-5 mortality
-are complete in both. Matching per indicator (values present inside the matched rows):
+WB-only / WHO-only rows: {st['left_only']} / {st['right_only']} (life expectancy and under-5 mortality are complete in both sources
+for the in-scope countries, so almost every country-year exists on both sides). Matching per indicator (values present inside the matched rows):
 
 {md_table(s['merge_per_indicator'])}
 
@@ -318,7 +318,7 @@ Rejected records by reason:
 {md_table(pd.concat(rj, names=['source', 'reason']).rename('records').to_frame())}
 
 The final dataset has **{s['final'].shape[0]} rows** ({s['final']['iso3'].nunique()} countries x {s['final']['year'].nunique()} years); each row combines
-up to 6 World Bank values, 5 WHO values and (for 2023) one Wikipedia value. The US GDP deflator file is a
+up to 6 World Bank values, 5 WHO values and (for the Wikipedia year) one Wikipedia value. The US GDP deflator file is a
 reference series: {len(s['deflator'])} US values used, other rows not used (not counted as panel records).
 
 ## 5. Traceability
@@ -342,8 +342,17 @@ def source_comparison(s, cfg):
     fl = c[c["flag_gt_threshold"]]
     by_c = fl.groupby(["indicator", "iso3"]).agg(years=("year", lambda y: f"{y.min()}-{y.max()} ({len(y)})"),
                                                  mean_pct_diff=("pct_diff_wb_vs_who", lambda x: round(float(x.mean()), 1))).reset_index()
-    tgo = c[(c["iso3"] == "TGO") & (c["indicator"] == "che_pc_usd")]
-    tgo_dates = s["who_clean"].loc[(s["who_clean"]["iso3"] == "TGO") & (s["who_clean"]["indicator"] == "che_pc_usd"), "who_last_modified_utc"].unique()
+    sp = c[(c["indicator"] == "che_pc_usd") & (c["pct_diff_wb_vs_who"].abs() > 1e-6)]
+    spend_parts = []
+    for iso, g in sp.groupby("iso3"):
+        dates = s["who_clean"].loc[(s["who_clean"]["iso3"] == iso) & (s["who_clean"]["indicator"] == "che_pc_usd"),
+                                   "who_last_modified_utc"].unique()
+        over = g.loc[g["flag_gt_threshold"], "year"].tolist()
+        spend_parts.append(f"**{iso}**: {len(g)} differing years, |difference| {g['pct_diff_wb_vs_who'].abs().min():.1f}-"
+                           f"{g['pct_diff_wb_vs_who'].abs().max():.1f} %, above {thr} % in {over if over else 'no year'}; "
+                           f"WHO records last modified {', '.join(sorted(dates))} (UTC)")
+    spend_text = ("Pairs that differ: " + "; ".join(spend_parts) + ". A WHO modification date later than the WB copy means WHO revised "
+                  "the series after the World Bank republished it.") if spend_parts else "No spending pair differs."
     wk = s["wiki_comparison"]
     prefs = cfg["integration"]["preferred_source"]
     le = fl[fl["indicator"] == "life_expectancy"]
@@ -374,9 +383,7 @@ flag when |difference| > {thr} %. Full table: `data/interim/wb_vs_who_comparison
 ### Health spending (current US$)
 The World Bank spending series are a copy of WHO GHED ("updated December 12th, 2025" in the WB metadata), so
 {int(summ.loc[summ.indicator == 'che_pc_usd', 'identical_pairs'].iloc[0])} of {int(summ.loc[summ.indicator == 'che_pc_usd', 'pairs'].iloc[0])} pairs are identical.
-The exception is **Togo**: the WHO records were modified on {', '.join(sorted(tgo_dates))} (UTC), after the World Bank copy,
-and WHO's revised values are {tgo['pct_diff_wb_vs_who'].abs().min():.1f}-{tgo['pct_diff_wb_vs_who'].abs().max():.1f} % higher in every year
-(above 10 % for {', '.join(str(y) for y in tgo.loc[tgo['flag_gt_threshold'], 'year'])}).
+{spend_text}
 **Trusted: WHO** - it is the producer of GHED and holds the newer revision. The same reasoning applies to the
 government share and % of GDP (preferred: {prefs['gghe_share_che']}, {prefs['che_gdp_pct']}).
 
@@ -400,7 +407,7 @@ Wikipedia gives PPP $ per person, so it is compared with the World Bank PPP seri
 
 * mean difference {wk['pct_diff_wiki_vs_wb'].mean():.3f} %, maximum |difference| {wk['pct_diff_wiki_vs_wb'].abs().max():.2f} %,
   flagged above {thr} %: {int(wk['flag_gt_threshold'].sum())}.
-* Wikipedia rounds to whole dollars (e.g. Egypt 905 vs WB {s['final'].loc[(s['final'].iso3 == 'EGY') & (s['final'].year == 2023), 'wb_che_pc_ppp'].round(2).iloc[0]}), which explains the
+* Wikipedia rounds to whole dollars (e.g. {wk['iso3'].iloc[0] if len(wk) else ''} {wk['wiki_che_pc_ppp'].iloc[0] if len(wk) else ''} vs WB {round(float(wk['wb_che_pc_ppp'].iloc[0]), 2) if len(wk) else ''}), which explains the
   small differences - all three sources ultimately come from WHO GHED.
 * Wikipedia is therefore used only as a check, never as a value source.
 
@@ -432,9 +439,15 @@ def visualization_notes(s, cfg):
     last, first = f1.index.max(), f1.index.min()
     eg = f1.columns[0]
     egv = f1[eg]
-    isr = f1["Israel"] if "Israel" in f1 else None
-    sdn = f1["Sudan"] if "Sudan" in f1 else None
-    sdn_peak = sdn.idxmax() if sdn is not None else None
+    lastrow = f1.loc[last].drop(eg).dropna().sort_values()
+    change = (f1.loc[last] / f1.max() - 1).drop(eg).dropna().sort_values()
+    fig1_text = (f"{eg} spent {egv.loc[first]:,.0f} constant-{base} US$ per person in {first} and {egv.loc[last]:,.0f} in {last} "
+                 f"(peak {egv.max():,.0f} in {egv.idxmax()}). In {last} its neighbours range from {lastrow.iloc[0]:,.0f} ({lastrow.index[0]}) "
+                 f"to {lastrow.iloc[-1]:,.0f} ({lastrow.index[-1]})." if len(lastrow) else f"{eg}: see figure.")
+    if len(change) and change.iloc[0] < -0.3:
+        w = change.index[0]
+        fig1_text += (f" {w} fell from {f1[w].max():,.0f} ({f1[w].idxmax()}) to {f1[w].loc[last]:,.0f}; because the series is in US$, "
+                      "such a fall mixes real spending changes with currency depreciation, which this dataset cannot separate.")
     cr = s["correlation"]
     f3 = s["figs"]["fig3"]
     f4 = s["figs"]["fig4"]
@@ -449,39 +462,36 @@ Generated {_now()} by `src/visualization.py`. All six figures are drawn with pan
 (`DataFrame.plot`) from pipeline data and saved in `reports/figures/`. Years are calendar years; the generation
 time in each footer is UTC.
 
-## Figure 1 - Health spending per person, Egypt and 5 neighbours (line)
+## Figure 1 - Health spending per person, {eg} and neighbours (line)
 `figures/fig1_egypt_neighbours_spending_line.png`
 
-Egypt spent {egv.loc[first]:,.0f} constant-{base} US$ per person in {first} and {egv.loc[last]:,.0f} in {last} (peak {egv.max():,.0f} in {egv.idxmax()}),
-far below Israel ({isr.loc[last]:,.0f}) and Saudi Arabia ({f1['Saudi Arabia'].loc[last]:,.0f}) in {last}. Sudan's spending in US$ fell from
-{sdn.max():,.0f} ({sdn_peak}) to {sdn.loc[last]:,.0f} ({last}); because the series is in US$, this fall mixes real spending changes
-with the depreciation of the Sudanese pound, which this dataset cannot separate.
+{fig1_text}
 
 ## Figure 2 - Life expectancy vs spending per person, log scale (scatter)
 `figures/fig2_life_expectancy_vs_spending_log_scatter.png`
 
 In {cr['year']} ({cr['n']} countries) life expectancy rises roughly linearly with the logarithm of spending
-(Pearson r = {cr['pearson_log_spending_vs_le']:.2f} on log10 spending vs {cr['pearson_linear_spending_vs_le']:.2f} on the linear scale), with Gulf states
-and Israel at the top right; at the same spending level, life expectancy still varies by 10+ years between countries.
+(Pearson r = {cr['pearson_log_spending_vs_le']:.2f} on log10 spending vs {cr['pearson_linear_spending_vs_le']:.2f} on the linear scale), with the highest spenders
+at the top right; at the same spending level, life expectancy still varies by 10+ years between countries.
 
 ## Figure 3 - Government share of health spending, latest year (horizontal bars)
 `figures/fig3_government_share_latest_barh.png`
 
 In {s['share_year']} (latest year reported by at least 80 % of countries) the government share ranges from {f3.min():.1f} % ({f3.idxmin()})
-to {f3.max():.1f} % ({f3.idxmax()}), median {f3.median():.1f} %; Gulf states are at the top, while Egypt
-({f3.get('Egypt, Arab Rep.', float('nan')):.1f} %) is below the median: about two thirds of its current health spending does not come from domestic government budgets.
+to {f3.max():.1f} % ({f3.idxmax()}), median {f3.median():.1f} %; {eg} is at {f3.get(eg, float('nan')):.1f} %
+({'below' if f3.get(eg, 0) < f3.median() else 'above'} the median), i.e. {100 - f3.get(eg, float('nan')):.0f} % of its current health spending does not come from domestic government budgets.
 
 ## Figure 4 - Missing values per column, before and after cleaning (horizontal bars)
 `figures/fig4_missing_share_before_after_barh.png`
 
-Before cleaning, {f4.iloc[:, 0].max():.1f} % of the 2000-2023 spending cells in the raw World Bank files (all 266 entities) are empty;
+Before cleaning, {f4.iloc[:, 0].max():.1f} % of the {cfg['years']['start']}-{cfg['years']['end']} spending cells in the raw World Bank files (all 266 entities) are empty;
 after cleaning the final spending columns are {f4.iloc[:, 1].max():.1f} % missing, all leading gaps ({gaps_txt}) that the
 3-year gap rule may not fill because there is no earlier observed value.
 
 ## Figure 5 - Current health expenditure per person, before and after cleaning (box plot, log scale)
 `figures/fig5_che_pc_usd_before_after_box.png`
 
-Removing aggregates, other regions and years outside 2000-2023 lowers the median from
+Removing aggregates, other regions and years outside {cfg['years']['start']}-{cfg['years']['end']} changes the median from
 {f5.iloc[:, 0].median():,.0f} to {f5.iloc[:, 1].median():,.0f} current US$ ({f5.iloc[:, 0].notna().sum():,} -> {f5.iloc[:, 1].notna().sum():,} values):
 the Middle East & Africa panel spends much less than the world-wide raw file suggests.
 
@@ -533,6 +543,32 @@ Pearson correlation in {s['correlation']['year']} between log10 spending and lif
 (n = {s['correlation']['n']}). This is an association across countries, not a causal effect.
 """
     _w(cfg["abs"]["reports_dir"] / "analysis_summary.md", text)
+
+
+def run_summary(s, cfg):
+    """All numbers quoted in README sections 4-6, regenerated on every run, so that
+    after a settings change (e.g. the personal twist) the README can be updated from here."""
+    rec = s["reconciliation"]
+    g = rec.groupby("source", sort=False)[["raw_file_rows", "raw_records", "rejected_records", "kept_records", "kept_records_in_final"]].sum()
+    reasons = {src: ", ".join(f"{k} {v:,}" for k, v in s["rejects"].counts(src).items()) for src in ("WB", "WHO", "Wikipedia")}
+    g["main rejection reasons"] = [reasons[i] for i in g.index]
+    f, st = s["final"], s["merge_stats"][0]
+    text = f"""# Run summary (numbers for the README)
+
+Generated {_now()}. Settings: years {cfg['years']['start']}-{cfg['years']['end']}, scope {cfg['scope']['regions']} minus
+{cfg['scope']['exclude_iso3']} plus {cfg['scope']['include_iso3']}, max_gap_years {cfg['cleaning']['max_gap_years']},
+personal_twist = {cfg['project'].get('personal_twist')!r}.
+
+* Final dataset: **{f.shape[0]:,} rows x {f.shape[1]} columns**, {f['iso3'].nunique()} countries, years {f['year'].min()}-{f['year'].max()}
+* Main merge: {st['rows_after']:,} rows = {st['both']:,} matched + {st['left_only']:,} WB only + {st['right_only']:,} WHO only
+* Interpolated cells: {len(s['imputation'])}; WB vs WHO pairs above {cfg['integration']['disagreement_threshold_pct']} %: {int(s['comparison']['flag_gt_threshold'].sum())}
+* Validation: {int(s['validation']['passed'].sum())} / {len(s['validation'])} checks passed
+
+## Row counts (README section 4)
+
+{md_table(g)}
+"""
+    _w(cfg["abs"]["reports_dir"] / "run_summary.md", text)
 
 
 def write_all(s, cfg):
