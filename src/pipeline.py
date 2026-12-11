@@ -178,7 +178,17 @@ def stage_integrate(s, cfg):
     s["wb_cy"], s["who_cy"] = wb_cy, who_cy
 
 
+def check_year_settings(cfg):
+    y = cfg["years"]
+    if not y["start"] <= y["constant_dollar_base_year"] <= y["end"]:
+        raise SystemExit(f"config: constant_dollar_base_year {y['constant_dollar_base_year']} must be inside {y['start']}-{y['end']}")
+    if not y["start"] + 10 <= y["ten_year_change_end"] <= y["end"]:
+        log.warning("config: ten_year_change_end %s needs data 10 years earlier inside %s-%s; the 10-year change will be unavailable",
+                    y["ten_year_change_end"], y["start"], y["end"])
+
+
 def stage_analyze(s, cfg):
+    check_year_settings(cfg)
     base = cfg["years"]["constant_dollar_base_year"]
     s["panel"] = integration.add_constant_dollars(s["panel"], s["deflator"], base, s["changelog"])
     s["ten_year"] = analysis.ten_year_change(s["panel"], cfg)
@@ -243,6 +253,7 @@ def stage_visualize(s, cfg):
 def stage_publish(s, cfg):
     publish.write_outputs(s, cfg)
     reports.write_all(s, cfg)
+    reports.run_summary(s, cfg)
 
 
 FUNCS = {name: globals()[f"stage_{name}"] for name in STAGES}

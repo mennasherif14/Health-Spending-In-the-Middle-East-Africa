@@ -168,6 +168,9 @@ def clean_wiki(wiki: pd.DataFrame, ref: pd.DataFrame, aliases: pd.DataFrame, rev
                  changelog, "iso3", f"scope.exclude_iso3 = {cfg['scope']['exclude_iso3']}", cols)
     df = _reject(df, ~df["iso3"].map(r["in_scope"]).fillna(False).astype(bool), "Wikipedia", "out_of_scope_region", "K6b",
                  rejects, changelog, "iso3", "country outside Middle East & Africa", cols)
+    y0, y1 = cfg["years"]["start"], cfg["years"]["end"]
+    df = _reject(df, ~df["year"].between(y0, y1), "Wikipedia", "outside_year_window", "K6c", rejects, changelog, "Year",
+                 f"keep {y0}-{y1}", cols)
     df = _reject(df, df["ppp_value"].isna(), "Wikipedia", "missing_value", "K7", rejects, changelog, "PPP $",
                  "no numeric value", cols)
     df = _reject(df, df["ppp_value"] < cfg["valid_ranges"]["spending_min"], "Wikipedia", "invalid_value", "K8", rejects,

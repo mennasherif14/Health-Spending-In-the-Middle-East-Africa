@@ -48,6 +48,8 @@ def apply_scope(ref: pd.DataFrame, cfg: dict) -> pd.DataFrame:
     sc = cfg["scope"]
     ref = ref.copy()
     ref["in_scope"] = (~ref["is_aggregate"]) & ref["wb_region"].isin(sc["regions"])
+    if sc.get("income_groups"):                      # optional filter, e.g. ["Low income"]
+        ref["in_scope"] &= ref["wb_income_group"].isin(sc["income_groups"])
     ref.loc[ref["iso3"].isin(sc["exclude_iso3"]), "in_scope"] = False
     ref.loc[ref["iso3"].isin(sc["include_iso3"]), "in_scope"] = True
     return ref
