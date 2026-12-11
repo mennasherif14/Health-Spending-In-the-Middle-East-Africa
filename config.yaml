@@ -1,0 +1,146 @@
+# =====================================================================
+# Project 21 - Health Spending in the Middle East & Africa
+# Central configuration. Every path, API address, threshold and window
+# used by the code is read from this file (src/config.py).
+# Change a value here and re-run one stage:  python main.py --stage clean
+# =====================================================================
+
+project:
+  name: "Health Spending in the Middle East & Africa"
+  slug: "health_spending_mea"
+  team: "team_XX"            # TODO: replace XX with the team number given by the instructor
+  # Personal twist parameter assigned by the instructor at the start of the
+  # semester. NOT PROVIDED YET - see README "Limitations". When it is known,
+  # record it here and apply it through the scope / window settings below.
+  personal_twist: null
+
+paths:
+  raw_dir: "data/raw"
+  manifest: "data/raw/MANIFEST.csv"
+  html_cache_dir: "data/raw/html_cache"
+  interim_dir: "data/interim"
+  rejected_dir: "data/rejected"
+  final_dir: "data/final"
+  reference_dir: "data/reference"
+  reports_dir: "reports"
+  figures_dir: "reports/figures"
+  log_file: "logs/pipeline.log"
+  sample_dir: "data/sample_download"   # used only by `python ingest.py --sample N`
+
+# ---------------------------------------------------------------- years
+years:
+  start: 2000          # first year kept in the analytical panel
+  end: 2023            # last year kept (WHO GHED and WHO life tables end in 2023)
+  constant_dollar_base_year: 2023   # constant US$ are expressed in prices of this year
+  ten_year_change_end: 2023         # 10-year change = value(end) vs value(end - 10)
+
+# ---------------------------------------------------------------- scope
+scope:
+  # World Bank region labels (from the Metadata_Country file) that define
+  # "Middle East & Africa". Rows whose Region is empty are aggregates.
+  regions: ["Middle East & North Africa", "Sub-Saharan Africa"]
+  # The World Bank "Middle East & North Africa" label in the 2026 metadata also
+  # contains Afghanistan and Pakistan (South Asia, moved into the region in the
+  # 2024 regional reorganisation) and Malta (an EU member state). They are
+  # excluded so the scope matches "Middle Eastern and African countries".
+  # Set to [] to follow the World Bank classification exactly.
+  exclude_iso3: ["AFG", "PAK", "MLT"]
+  include_iso3: []       # extra ISO3 codes to force into scope
+  focus_country: "EGY"
+  # Egypt + 5 neighbours for Figure 1: the 4 countries/territories with a land
+  # border (Libya, Sudan, Israel, Palestine/Gaza) + Saudi Arabia, Egypt's
+  # neighbour across the Red Sea and Gulf of Aqaba (shared maritime boundary).
+  neighbours: ["LBY", "SDN", "ISR", "PSE", "SAU"]
+
+# ---------------------------------------------------------------- sources
+worldbank:
+  catalog_url: "https://datacatalog.worldbank.org/search/dataset/0037712/World-Development-Indicators"
+  # Bulk CSV download of one WDI indicator (zip with data + metadata files)
+  download_url: "https://api.worldbank.org/v2/en/indicator/{code}?downloadformat=csv"
+  header_marker: "Country Name"     # first cell of the real header line
+  max_header_scan_lines: 25
+  indicators:
+    che_pc_usd: "SH.XPD.CHEX.PC.CD"        # Current health expenditure per capita (current US$)
+    che_pc_ppp: "SH.XPD.CHEX.PP.CD"        # Current health expenditure per capita, PPP (current international $)
+    gghe_share_che: "SH.XPD.GHED.CH.ZS"    # Domestic general government health expenditure (% of CHE)
+    che_gdp_pct: "SH.XPD.CHEX.GD.ZS"       # Current health expenditure (% of GDP)
+    life_expectancy: "SP.DYN.LE00.IN"      # Life expectancy at birth, total (years)
+    under5_mortality: "SH.DYN.MORT"        # Mortality rate, under-5 (per 1,000 live births)
+  deflator:
+    code: "NY.GDP.DEFL.ZS"                 # GDP deflator (base year varies by country)
+    country: "USA"                         # US deflator converts current US$ to constant US$
+
+who:
+  docs_url: "https://www.who.int/data/gho/info/gho-odata-api"
+  base_url: "https://ghoapi.azureedge.net/api"
+  country_dimension_path: "DIMENSION/COUNTRY/DimensionValues"
+  page_size: 1000          # $top per request
+  timeout_seconds: 30
+  max_retries: 5
+  backoff_factor: 1.0      # 1s, 2s, 4s, ... between retries
+  pause_between_requests_seconds: 0.5
+  # OData $filter applied server-side (special filtering syntax of the API)
+  filter_template: "TimeDim ge {start} and TimeDim le {end}"
+  both_sexes_code: "SEX_BTSX"
+  # Different indicator structures: MDG_0000000007 (under-5 mortality) has extra
+  # dimensions Dim2 = AGEGROUP and Dim3 = WEALTHQUINTILE (WQ1..WQ5 + TOTL).
+  # For each extra dimension, keep only these values (records with no value pass).
+  keep_dimension_values:
+    Dim3: ["WEALTHQUINTILE_TOTL"]
+  # Investigated 2026-12-11: these GHO indicators are listed in /api/Indicator but
+  # return "@odata.count": 0, so PPP spending is taken from the World Bank only.
+  unavailable_indicators:
+    che_pc_ppp: "GHED_CHE_pc_PPP_SHA2011"
+  indicators:
+    che_pc_usd: "GHED_CHE_pc_US_SHA2011"
+    gghe_share_che: "GHED_GGHE-DCHE_SHA2011"
+    che_gdp_pct: "GHED_CHEGDP_SHA2011"
+    life_expectancy: "WHOSIS_000001"
+    under5_mortality: "MDG_0000000007"
+
+wikipedia:
+  page_url: "https://en.wikipedia.org/wiki/List_of_countries_by_total_health_expenditure_per_capita"
+  robots_url: "https://en.wikipedia.org/robots.txt"
+  # Wikimedia policy asks for a descriptive User-Agent with contact details.
+  # TODO: replace the e-mail with the team's real university address before refreshing.
+  user_agent: "HealthSpendingMEA-StudentProject/1.0 (university data wrangling course; contact: team_XX@university.edu)"
+  min_delay_seconds: 1.5   # >= 1 second between requests (ethics rule)
+  timeout_seconds: 30
+  max_retries: 4
+  # The WHO-based table is identified by its section heading, not by position.
+  table_section_heading: "World Health Organization"
+  rejected_table_heading: "Organization for Economic Co-operation and Development"
+
+# ---------------------------------------------------------------- cleaning
+cleaning:
+  max_gap_years: 3         # interior gaps of <= 3 consecutive missing years are linearly interpolated
+  fuzzy_auto_accept: 0.90  # similarity >= this is accepted automatically
+  fuzzy_review_min: 0.75   # 0.75 <= similarity < 0.90 -> must appear in the manual review file
+  manual_review_file: "data/reference/manual_country_review.csv"
+  alias_file: "data/reference/country_aliases.csv"
+
+valid_ranges:
+  spending_min: 0
+  share_min: 0
+  share_max: 100
+  # 10, not 20: UN WPP and WHO publish crisis-year values below 20 for the Central
+  # African Republic (WB 14.7 in 2009, 18.8 in 2022). They are published estimates,
+  # so they are kept and listed as outliers in the data quality report.
+  life_expectancy_min: 10
+  life_expectancy_max: 100
+  under5_min: 0
+  under5_max: 1000
+
+integration:
+  disagreement_threshold_pct: 10    # flag |WB - WHO| / WHO > 10 %
+  # Preferred source per analytical column (and the reason, used in reports)
+  preferred_source:
+    che_pc_usd: "WHO"
+    che_pc_ppp: "WB"     # WHO API has no PPP records (see who.unavailable_indicators)
+    gghe_share_che: "WHO"
+    che_gdp_pct: "WHO"
+    life_expectancy: "WB"
+    under5_mortality: "WB"
+
+logging:
+  level: "INFO"
