@@ -1,6 +1,6 @@
 # Integration report
 
-Generated 2026-12-11 18:47 UTC by `src/integration.py`.
+Generated 2026-12-11 19:27 UTC by `src/integration.py`.
 
 ## 1. Reshaping before the merge (`src/transform.py`)
 
@@ -46,8 +46,8 @@ ISO3 codes only in World Bank: none; only in WHO: none.
 | World Bank only | 0 |
 | WHO only | 0 |
 
-Every in-scope country-year 2000-2023 is present in both sources because life expectancy and under-5 mortality
-are complete in both. Matching per indicator (values present inside the matched rows):
+WB-only / WHO-only rows: 0 / 0 (life expectancy and under-5 mortality are complete in both sources
+for the in-scope countries, so almost every country-year exists on both sides). Matching per indicator (values present inside the matched rows):
 
 | index | matched (WB and WHO) | World Bank only | WHO only | missing in both |
 |---|---|---|---|---|
@@ -108,7 +108,7 @@ Rejected records by reason:
 | Wikipedia | excluded_by_config | 3 |
 
 The final dataset has **1632 rows** (68 countries x 24 years); each row combines
-up to 6 World Bank values, 5 WHO values and (for 2023) one Wikipedia value. The US GDP deflator file is a
+up to 6 World Bank values, 5 WHO values and (for the Wikipedia year) one Wikipedia value. The US GDP deflator file is a
 reference series: 66 US values used, other rows not used (not counted as panel records).
 
 ## 5. Traceability

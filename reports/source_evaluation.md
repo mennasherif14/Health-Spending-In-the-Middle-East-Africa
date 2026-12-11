@@ -1,6 +1,6 @@
 # Source evaluation
 
-Generated 2026-12-11 18:47 UTC by `src/reports.py` from the raw snapshots listed in `data/raw/MANIFEST.csv`
+Generated 2026-12-11 19:27 UTC by `src/reports.py` from the raw snapshots listed in `data/raw/MANIFEST.csv`
 (71 files: who 62, worldbank 7, html_cache 2).
 Snapshot date of all raw files: 2026-12-11 (UTC).
 

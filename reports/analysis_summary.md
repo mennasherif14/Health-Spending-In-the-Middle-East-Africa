@@ -1,6 +1,6 @@
 # Analysis summary
 
-Generated 2026-12-11 18:47 UTC by `src/analysis.py`. Spending in constant 2023 US$ = current US$ x US GDP deflator[2023] / deflator[year]
+Generated 2026-12-11 19:27 UTC by `src/analysis.py`. Spending in constant 2023 US$ = current US$ x US GDP deflator[2023] / deflator[year]
 (World Bank NY.GDP.DEFL.ZS, USA). Unavailable values are reported as missing, never as 0.
 
 ## Ten-year change in health spending per person, 2013-2023 (constant 2023 US$)

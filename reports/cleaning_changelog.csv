@@ -46,6 +46,7 @@ K4,clean,Wikipedia,Location,fuzzy score in review band and no manual decision,0,
 K5,clean,Wikipedia,Location,"no exact, alias or accepted fuzzy match",0,,moved to data/rejected
 K6a,clean,Wikipedia,iso3,"scope.exclude_iso3 = ['AFG', 'PAK', 'MLT']",3,wiki_row=1; location=Afghanistan; ppp_raw=330; year=2023,moved to data/rejected
 K6b,clean,Wikipedia,iso3,country outside Middle East & Africa,121,"wiki_row=2; location=Albania; ppp_raw=1,465; year=2023",moved to data/rejected
+K6c,clean,Wikipedia,Year,keep 2000-2023,0,,moved to data/rejected
 K7,clean,Wikipedia,PPP $,no numeric value,0,,moved to data/rejected
 K8,clean,Wikipedia,PPP $,spending < 0,0,,moved to data/rejected
 K9,clean,Wikipedia,iso3,keep first,0,,moved to data/rejected

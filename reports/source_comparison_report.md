@@ -1,6 +1,6 @@
 # Source comparison report (World Bank vs WHO vs Wikipedia)
 
-Generated 2026-12-11 18:47 UTC by `src/integration.py` (`compare_sources`, `add_wikipedia`).
+Generated 2026-12-11 19:27 UTC by `src/integration.py` (`compare_sources`, `add_wikipedia`).
 Difference = (WB - WHO) / WHO x 100 for every in-scope country-year where both report a value;
 flag when |difference| > 10 %. Full table: `data/interim/wb_vs_who_comparison.csv`.
 
@@ -29,9 +29,7 @@ flag when |difference| > 10 %. Full table: `data/interim/wb_vs_who_comparison.cs
 ### Health spending (current US$)
 The World Bank spending series are a copy of WHO GHED ("updated December 12th, 2025" in the WB metadata), so
 1563 of 1589 pairs are identical.
-The exception is **Togo**: the WHO records were modified on 2026-04-10T13:50:02.110000Z (UTC), after the World Bank copy,
-and WHO's revised values are 6.0-11.6 % higher in every year
-(above 10 % for 2020, 2021, 2022, 2023).
+Pairs that differ: **NGA**: 2 differing years, |difference| 4.1-8.5 %, above 10 % in no year; WHO records last modified 2025-12-05T12:23:08.677000Z, 2026-01-12T12:50:53.043000Z (UTC); **TGO**: 24 differing years, |difference| 6.0-11.6 %, above 10 % in [2020, 2021, 2022, 2023]; WHO records last modified 2026-04-10T13:50:02.110000Z (UTC). A WHO modification date later than the WB copy means WHO revised the series after the World Bank republished it.
 **Trusted: WHO** - it is the producer of GHED and holds the newer revision. The same reasoning applies to the
 government share and % of GDP (preferred: WHO, WHO).
 
@@ -55,7 +53,7 @@ Wikipedia gives PPP $ per person, so it is compared with the World Bank PPP seri
 
 * mean difference 0.002 %, maximum |difference| 0.93 %,
   flagged above 10 %: 0.
-* Wikipedia rounds to whole dollars (e.g. Egypt 905 vs WB 904.67), which explains the
+* Wikipedia rounds to whole dollars (e.g. AGO 248.0 vs WB 248.39), which explains the
   small differences - all three sources ultimately come from WHO GHED.
 * Wikipedia is therefore used only as a check, never as a value source.
 

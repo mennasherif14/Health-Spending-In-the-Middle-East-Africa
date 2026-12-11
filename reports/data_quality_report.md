@@ -1,6 +1,6 @@
 # Data quality report
 
-Generated 2026-12-11 18:47 UTC by `src/profiling.py` / `src/reports.py`. All figures are measured on the raw snapshots (before cleaning) and on the final dataset (after cleaning).
+Generated 2026-12-11 19:27 UTC by `src/profiling.py` / `src/reports.py`. All figures are measured on the raw snapshots (before cleaning) and on the final dataset (after cleaning).
 
 ## 1. Raw sources (before cleaning)
 
