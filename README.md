@@ -1,6 +1,6 @@
 # Project 21 - Health Spending in the Middle East & Africa
 
-`team_XX_health_spending_mea` - Data Wrangling course project (6 members). Raw snapshot: 2026-12-11 (UTC).
+DSC 412 Data Wrangling, Winter 2026 - group project 21 (6 members), repository `Health-Spending-In-the-Middle-East-Africa`. Raw snapshot: 2026-12-11 (UTC).
 
 ## 1. Question
 
@@ -111,19 +111,21 @@ All drawn with pandas plotting by `src/visualization.py` into `reports/figures/`
   WHO use different models (`reports/source_comparison_report.md`).
 * Correlations are associations across countries, not causal effects; GHED values for recent years are partly estimated by WHO.
 * The gap-filling rule is implemented and tested but filled 0 cells in this vintage; WHO's API currently has no PPP data.
-* **Not yet done by the team**: the instructor's *personal twist* parameter is not known yet (`config.yaml -> project.personal_twist`);
-  the team number (`team_XX`), the contact e-mail in the User-Agent and member names below must be filled in; the first
-  commits in this repository were pushed from one account, so each member still has to commit the files they own (section 8).
+* **Personal twist**: the instructor gives the parameter at the discussion, so it is not applied yet
+  (`config.yaml -> project.personal_twist`). `docs/personal_twist_guide.md` shows how to apply each likely kind of twist
+  offline and where the new numbers appear (`reports/run_summary.md`); four kinds were tested.
+* The first commits in this repository were pushed from one account; each member still has to commit the files they own (section 8).
 
 ## 8. Team roles
 
-| # | role | member | files owned |
+| # | role | member (ID) | files owned |
 |---|---|---|---|
-| 1 | Files & profiling lead | _name_ | `src/ingest_worldbank.py`, `src/read_raw.py`, `src/manifest.py`, `src/profiling.py`, `data/raw/` + `MANIFEST.csv`, `reports/source_evaluation.md`, `reports/data_quality_report.md` |
-| 2 | API & integration lead | _name_ | `src/ingest_who.py`, `src/http_client.py`, `src/integration.py`, `reports/integration_report.md`, `reports/source_comparison_report.md` |
-| 3 | Scraping & text lead | _name_ | `src/ingest_wikipedia.py`, `src/text_features.py`, `data/raw/html_cache/`, `data/reference/country_aliases.csv`, `tests/test_text_features.py` |
-| 4 | Cleaning lead | _name_ | `src/cleaning.py`, `src/country_mapping.py`, `src/tracking.py`, `data/reference/manual_country_review.csv`, `reports/cleaning_changelog.csv`, `reports/fuzzy_match_review.csv`, `data/rejected/`, `tests/test_cleaning.py`, `tests/test_raw_and_mapping.py` |
-| 5 | Dates & transformation lead | _name_ | `src/dates.py`, `src/transform.py`, `src/analysis.py`, `src/visualization.py`, `reports/figures/`, `reports/visualization_notes.md`, `reports/analysis_summary.md`, `tests/test_dates.py` |
-| 6 | Validation & publishing lead | _name_ | `src/validation.py`, `src/pipeline.py`, `src/publish.py`, `src/reports.py`, `src/trace.py`, `src/config.py`, `src/logging_setup.py`, `main.py`, `ingest.py`, `config.yaml`, `schedule.md`, `README.md`, `data/final/`, `reports/validation_report.md`, `tests/test_validation.py` |
+| 1 | Files & profiling lead | عمرو عاطف كمال (931230208) | `src/ingest_worldbank.py`, `src/read_raw.py`, `src/manifest.py`, `src/profiling.py`, `data/raw/` + `MANIFEST.csv`, `reports/source_evaluation.md`, `reports/data_quality_report.md` |
+| 2 | API & integration lead | محمد محمود مراد (931230266) | `src/ingest_who.py`, `src/http_client.py`, `src/integration.py`, `reports/integration_report.md`, `reports/source_comparison_report.md` |
+| 3 | Scraping & text lead | مروان اشرف حسن محمد (931230295) | `src/ingest_wikipedia.py`, `src/text_features.py`, `data/raw/html_cache/`, `data/reference/country_aliases.csv`, `tests/test_text_features.py` |
+| 4 | Cleaning lead | مصطفى سيد عبدالمالك (931230306) | `src/cleaning.py`, `src/country_mapping.py`, `src/tracking.py`, `data/reference/manual_country_review.csv`, `reports/cleaning_changelog.csv`, `reports/fuzzy_match_review.csv`, `data/rejected/`, `tests/test_cleaning.py`, `tests/test_raw_and_mapping.py` |
+| 5 | Dates & transformation lead | مصطفي وحيد عمر (931230311) | `src/dates.py`, `src/transform.py`, `src/analysis.py`, `src/visualization.py`, `reports/figures/`, `reports/visualization_notes.md`, `reports/analysis_summary.md`, `tests/test_dates.py` |
+| 6 | Validation & publishing lead | منة الله شريف عبدالفتاح عبدالرحمن (931230326) | `src/validation.py`, `src/pipeline.py`, `src/publish.py`, `src/reports.py`, `src/trace.py`, `src/config.py`, `src/logging_setup.py`, `main.py`, `ingest.py`, `config.yaml`, `schedule.md`, `README.md`, `data/final/`, `reports/validation_report.md`, `tests/test_validation.py` |
 
-Defense preparation for all members: `docs/defense_preparation.md` and `docs/pipeline_guide.md`; audit: `docs/requirements_traceability_matrix.md`, `docs/test_execution_summary.md`.
+Roles follow the ID order of the cover sheet (`docs/DSC412_Cover_Sheet_Project21.pdf`); members may swap roles, but each must then
+commit and explain the files of their new role. Defense preparation for all members: `docs/defense_preparation.md` and `docs/pipeline_guide.md`; audit: `docs/requirements_traceability_matrix.md`, `docs/test_execution_summary.md`.

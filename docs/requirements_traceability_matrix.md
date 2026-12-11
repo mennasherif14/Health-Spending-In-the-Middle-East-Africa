@@ -38,10 +38,10 @@ Fresh-copy test = the submission folder copied without any generated output, a n
 | B3 | Download step on a 10-record sample | `python ingest.py --sample 10` | run online | 10 records per WHO indicator in `data/sample_download/`; raw and manifest untouched | PASS |
 | B4 | 3 random final rows traceable to raw records + change-log steps | `src/trace.py`, `*_raw_ref` columns | `--trace-random 3 --seed 2026` | ZAF 2019, GIN 2003, ARE 2001 traced to WB CSV line/column and WHO record Id (`docs/trace_examples_seed2026.txt`) | PASS |
 | B5 | Rejected is not deleted; raw = final + rejected | `publish.reconciliation`, checks 12-13 | validation | WB 53,575 = 43,955 + 9,620; WHO 59,313 = 51,282 + 8,031; Wiki 192 = 124 + 68 | PASS |
-| B6 | Personal twist parameter from instructor | `config.yaml -> project.personal_twist` | - | **parameter not provided to us**; placeholder only | NOT VERIFIED |
+| B6 | Personal twist parameter from instructor | `config.yaml -> project.personal_twist`, `scope.*`, `years.*`, `docs/personal_twist_guide.md` | 4 kinds of twist run offline (years 2010-2020, MENA only, low income, other focus country) | all ran, 16/16 checks each; real parameter is given only at the discussion | NOT VERIFIED |
 | B7 | Git history from all 6 members | GitHub repository mennasherif14/Health-Spending-In-the-Middle-East-Africa | `git log` | 10 stage-by-stage commits from one account (2026-12-11); commits by the other 5 members must be made by them - none were faked | NOT VERIFIED |
 | B8 | Dead-source policy documented | `reports/source_evaluation.md`, `schedule.md` | read | all 3 sources live on 2026-12-11; WHO PPP indicator empty -> documented and replaced by WB PPP | PASS |
-| B9 | Ethics: robots.txt, User-Agent with contact, >= 1 s, download once, cache | `src/ingest_wikipedia.py` | code review + second `ingest.py` run | robots checked; UA in config; 1.5 s delay; 2nd run: "using cached page - live site NOT contacted" | PASS (contact e-mail is a placeholder - team must set it) |
+| B9 | Ethics: robots.txt, User-Agent with contact, >= 1 s, download once, cache | `src/ingest_wikipedia.py` | code review + second `ingest.py` run | robots checked; UA with contact e-mail in config; 1.5 s delay; 2nd run: "using cached page - live site NOT contacted" | PASS |
 
 ## C. Grading items (PDF p.2)
 
@@ -93,11 +93,9 @@ Fresh-copy test = the submission folder copied without any generated output, a n
 
 | Item | Owner | Action |
 |---|---|---|
-| Personal twist parameter | instructor -> team | set `project.personal_twist` and apply it (scope or years), re-run `python main.py`, update README numbers |
-| Team number | team | rename folder `team_XX_...` and `project.team` |
-| Contact e-mail in User-Agent | team | `config.yaml -> wikipedia.user_agent` |
-| Member names in README section 8 | team | fill names |
-| Git history | all 6 members | each member commits the files they own over time |
+| Personal twist parameter | instructor (at the discussion) -> team | follow `docs/personal_twist_guide.md`; copy numbers from `reports/run_summary.md` into the README |
+| Git history | all 6 members | each member commits the files they own (README section 8) |
+| Attendance signatures | all 6 members | sign the printed cover sheet `docs/DSC412_Cover_Sheet_Project21.pdf` by hand |
 
 ## F. Setting changes tested (re-run one stage from saved data)
 
@@ -107,5 +105,9 @@ Fresh-copy test = the submission folder copied without any generated output, a n
 | `fuzzy_auto_accept: 0.95` | `--from-stage clean` | Syria (0.909) and Vietnam (0.933) go to review; 2 rows rejected `fuzzy_match_pending_review` |
 | `disagreement_threshold_pct: 5` | `--from-stage integrate` | 256 flagged pairs (52 at 10 %) |
 | `exclude_iso3: []` | `--from-stage clean` | 71 countries, 1,704 rows (bug found and fixed: scope is now recomputed in the cleaning stage) |
+| years 2010-2020 (twist) | `--from-stage clean` | 748 rows, 16/16 (bug found and fixed: Wikipedia rows outside the window are now rejected) |
+| `regions: [MENA]` (twist) | `--from-stage clean` | 480 rows, 20 countries, 16/16 |
+| `income_groups: ["Low income"]` (twist) | `--from-stage clean` | 552 rows, 23 countries, 16/16 |
+| focus Morocco (twist) | `--from-stage visualize` | Figure 1 and note regenerated for Morocco |
 | `constant_dollar_base_year: 2015` | `--from-stage analyze` | column `che_pc_const_usd_2015` |
 | raw byte appended | `python main.py` | stopped, exit 1, "RAW FILE CHANGED" |

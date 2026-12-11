@@ -1,5 +1,9 @@
 # Oral defense preparation - Project 21
 
+Marks on the DSC 412 cover sheet: 5 submission items x 2 marks + 5 marks individual discussion = 15. The course PDF
+says each student gets 2 code questions, at least one about the part they own (README section 8), and one may ask to
+change a setting and re-run one stage - see the last table here and `docs/personal_twist_guide.md`.
+
 Each answer: the short answer, **where it is in the code**, the code, the reasoning, a live demo command and likely
 follow-up questions. All numbers come from the 2026-12-11 snapshot and the pipeline run on that day.
 
