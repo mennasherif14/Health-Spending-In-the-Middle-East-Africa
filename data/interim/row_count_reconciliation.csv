@@ -1,0 +1,13 @@
+source,indicator,raw_file_rows,raw_records,rejected_records,kept_records,kept_records_in_final
+WB,che_pc_usd,266,5713,4124,1589,1589
+WB,che_pc_ppp,266,5715,4126,1589,1589
+WB,gghe_share_che,266,5699,4110,1589,1589
+WB,che_gdp_pct,266,5716,4127,1589,1589
+WB,life_expectancy,266,17191,15559,1632,1632
+WB,under5_mortality,266,13541,11909,1632,1632
+WHO,che_pc_usd,4849,4849,3260,1589,1589
+WHO,gghe_share_che,4852,4852,3263,1589,1589
+WHO,che_gdp_pct,4852,4852,3263,1589,1589
+WHO,life_expectancy,14112,14112,12480,1632,1632
+WHO,under5_mortality,30648,30648,29016,1632,1632
+Wikipedia,che_pc_ppp,192,192,124,68,68

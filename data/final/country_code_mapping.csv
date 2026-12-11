@@ -1,0 +1,218 @@
+iso3,wb_region,wb_income_group,wb_table_name,wb_name,is_aggregate,who_name,who_region,in_scope,name_differs_wb_who,wiki_name,wiki_match_method,wiki_match_score
+ABW,Latin America & Caribbean,High income,Aruba,Aruba,False,Aruba,Americas,False,False,,,
+AFG,Middle East & North Africa,Low income,Afghanistan,Afghanistan,False,Afghanistan,Eastern Mediterranean,False,False,Afghanistan,exact_wb_name,1.0
+AGO,Sub-Saharan Africa,Lower middle income,Angola,Angola,False,Angola,Africa,True,False,Angola,exact_wb_name,1.0
+ALB,Europe & Central Asia,Upper middle income,Albania,Albania,False,Albania,Europe,False,False,Albania,exact_wb_name,1.0
+AND,Europe & Central Asia,High income,Andorra,Andorra,False,Andorra,Europe,False,False,Andorra,exact_wb_name,1.0
+ARE,Middle East & North Africa,High income,United Arab Emirates,United Arab Emirates,False,United Arab Emirates,Eastern Mediterranean,True,False,United Arab Emirates,exact_wb_name,1.0
+ARG,Latin America & Caribbean,Upper middle income,Argentina,Argentina,False,Argentina,Americas,False,False,Argentina,exact_wb_name,1.0
+ARM,Europe & Central Asia,Upper middle income,Armenia,Armenia,False,Armenia,Europe,False,False,Armenia,exact_wb_name,1.0
+ASM,East Asia & Pacific,High income,American Samoa,American Samoa,False,American Samoa,Western Pacific,False,False,,,
+ATG,Latin America & Caribbean,High income,Antigua and Barbuda,Antigua and Barbuda,False,Antigua and Barbuda,Americas,False,False,Antigua and Barbuda,exact_wb_name,1.0
+AUS,East Asia & Pacific,High income,Australia,Australia,False,Australia,Western Pacific,False,False,Australia,exact_wb_name,1.0
+AUT,Europe & Central Asia,High income,Austria,Austria,False,Austria,Europe,False,False,Austria,exact_wb_name,1.0
+AZE,Europe & Central Asia,Upper middle income,Azerbaijan,Azerbaijan,False,Azerbaijan,Europe,False,False,Azerbaijan,exact_wb_name,1.0
+BDI,Sub-Saharan Africa,Low income,Burundi,Burundi,False,Burundi,Africa,True,False,Burundi,exact_wb_name,1.0
+BEL,Europe & Central Asia,High income,Belgium,Belgium,False,Belgium,Europe,False,False,Belgium,exact_wb_name,1.0
+BEN,Sub-Saharan Africa,Lower middle income,Benin,Benin,False,Benin,Africa,True,False,Benin,exact_wb_name,1.0
+BFA,Sub-Saharan Africa,Low income,Burkina Faso,Burkina Faso,False,Burkina Faso,Africa,True,False,Burkina Faso,exact_wb_name,1.0
+BGD,South Asia,Lower middle income,Bangladesh,Bangladesh,False,Bangladesh,South-East Asia,False,False,Bangladesh,exact_wb_name,1.0
+BGR,Europe & Central Asia,High income,Bulgaria,Bulgaria,False,Bulgaria,Europe,False,False,Bulgaria,exact_wb_name,1.0
+BHR,Middle East & North Africa,High income,Bahrain,Bahrain,False,Bahrain,Eastern Mediterranean,True,False,Bahrain,exact_wb_name,1.0
+BHS,Latin America & Caribbean,High income,"Bahamas, The","Bahamas, The",False,Bahamas,Americas,False,True,Bahamas,exact_wb_name,1.0
+BIH,Europe & Central Asia,Upper middle income,Bosnia and Herzegovina,Bosnia and Herzegovina,False,Bosnia and Herzegovina,Europe,False,False,Bosnia and Herzegovina,exact_wb_name,1.0
+BLR,Europe & Central Asia,Upper middle income,Belarus,Belarus,False,Belarus,Europe,False,False,Belarus,exact_wb_name,1.0
+BLZ,Latin America & Caribbean,Upper middle income,Belize,Belize,False,Belize,Americas,False,False,Belize,exact_wb_name,1.0
+BMU,North America,High income,Bermuda,Bermuda,False,Bermuda,Americas,False,False,,,
+BOL,Latin America & Caribbean,Lower middle income,Bolivia,Bolivia,False,Bolivia (Plurinational State of),Americas,False,True,Bolivia,exact_wb_name,1.0
+BRA,Latin America & Caribbean,Upper middle income,Brazil,Brazil,False,Brazil,Americas,False,False,Brazil,exact_wb_name,1.0
+BRB,Latin America & Caribbean,High income,Barbados,Barbados,False,Barbados,Americas,False,False,Barbados,exact_wb_name,1.0
+BRN,East Asia & Pacific,High income,Brunei Darussalam,Brunei Darussalam,False,Brunei Darussalam,Western Pacific,False,False,Brunei,fuzzy_manual_review,0.769
+BTN,South Asia,Lower middle income,Bhutan,Bhutan,False,Bhutan,South-East Asia,False,False,Bhutan,exact_wb_name,1.0
+BWA,Sub-Saharan Africa,Upper middle income,Botswana,Botswana,False,Botswana,Africa,True,False,Botswana,exact_wb_name,1.0
+CAF,Sub-Saharan Africa,Low income,Central African Republic,Central African Republic,False,Central African Republic,Africa,True,False,Central African Republic,exact_wb_name,1.0
+CAN,North America,High income,Canada,Canada,False,Canada,Americas,False,False,Canada,exact_wb_name,1.0
+CHE,Europe & Central Asia,High income,Switzerland,Switzerland,False,Switzerland,Europe,False,False,Switzerland,exact_wb_name,1.0
+CHI,Europe & Central Asia,High income,Channel Islands,Channel Islands,False,Channel islands,,False,True,,,
+CHL,Latin America & Caribbean,High income,Chile,Chile,False,Chile,Americas,False,False,Chile,exact_wb_name,1.0
+CHN,East Asia & Pacific,Upper middle income,China,China,False,China,Western Pacific,False,False,China,exact_wb_name,1.0
+CIV,Sub-Saharan Africa,Lower middle income,Côte d'Ivoire,Cote d'Ivoire,False,Cote d'Ivoire,Africa,True,False,Ivory Coast,alias_table,1.0
+CMR,Sub-Saharan Africa,Lower middle income,Cameroon,Cameroon,False,Cameroon,Africa,True,False,Cameroon,exact_wb_name,1.0
+COD,Sub-Saharan Africa,Low income,"Congo, Dem. Rep.","Congo, Dem. Rep.",False,Democratic Republic of the Congo,Africa,True,True,DR Congo,fuzzy_manual_review,0.769
+COG,Sub-Saharan Africa,Lower middle income,"Congo, Rep.","Congo, Rep.",False,Congo,Africa,True,True,Congo,exact_who_name,1.0
+COL,Latin America & Caribbean,Upper middle income,Colombia,Colombia,False,Colombia,Americas,False,False,Colombia,exact_wb_name,1.0
+COM,Sub-Saharan Africa,Lower middle income,Comoros,Comoros,False,Comoros,Africa,True,False,Comoros,exact_wb_name,1.0
+CPV,Sub-Saharan Africa,Upper middle income,Cabo Verde,Cabo Verde,False,Cabo Verde,Africa,True,False,Cape Verde,fuzzy_manual_review,0.8
+CRI,Latin America & Caribbean,High income,Costa Rica,Costa Rica,False,Costa Rica,Americas,False,False,Costa Rica,exact_wb_name,1.0
+CUB,Latin America & Caribbean,Upper middle income,Cuba,Cuba,False,Cuba,Americas,False,False,Cuba,exact_wb_name,1.0
+CUW,Latin America & Caribbean,High income,Curaçao,Curacao,False,Curaçao,Americas,False,True,,,
+CYM,Latin America & Caribbean,High income,Cayman Islands,Cayman Islands,False,Cayman Islands,Americas,False,False,,,
+CYP,Europe & Central Asia,High income,Cyprus,Cyprus,False,Cyprus,Europe,False,False,Cyprus,exact_wb_name,1.0
+CZE,Europe & Central Asia,High income,Czechia,Czechia,False,Czechia,Europe,False,False,Czech Republic,fuzzy_manual_review,0.833
+DEU,Europe & Central Asia,High income,Germany,Germany,False,Germany,Europe,False,False,Germany,exact_wb_name,1.0
+DJI,Middle East & North Africa,Lower middle income,Djibouti,Djibouti,False,Djibouti,Eastern Mediterranean,True,False,Djibouti,exact_wb_name,1.0
+DMA,Latin America & Caribbean,Upper middle income,Dominica,Dominica,False,Dominica,Americas,False,False,Dominica,exact_wb_name,1.0
+DNK,Europe & Central Asia,High income,Denmark,Denmark,False,Denmark,Europe,False,False,Denmark,exact_wb_name,1.0
+DOM,Latin America & Caribbean,Upper middle income,Dominican Republic,Dominican Republic,False,Dominican Republic,Americas,False,False,Dominican Republic,exact_wb_name,1.0
+DZA,Middle East & North Africa,Upper middle income,Algeria,Algeria,False,Algeria,Africa,True,False,Algeria,exact_wb_name,1.0
+ECU,Latin America & Caribbean,Upper middle income,Ecuador,Ecuador,False,Ecuador,Americas,False,False,Ecuador,exact_wb_name,1.0
+EGY,Middle East & North Africa,Lower middle income,"Egypt, Arab Rep.","Egypt, Arab Rep.",False,Egypt,Eastern Mediterranean,True,True,Egypt,exact_who_name,1.0
+ERI,Sub-Saharan Africa,Low income,Eritrea,Eritrea,False,Eritrea,Africa,True,False,Eritrea,exact_wb_name,1.0
+ESP,Europe & Central Asia,High income,Spain,Spain,False,Spain,Europe,False,False,Spain,exact_wb_name,1.0
+EST,Europe & Central Asia,High income,Estonia,Estonia,False,Estonia,Europe,False,False,Estonia,exact_wb_name,1.0
+ETH,Sub-Saharan Africa,Low income,Ethiopia,Ethiopia,False,Ethiopia,Africa,True,False,Ethiopia,exact_wb_name,1.0
+FIN,Europe & Central Asia,High income,Finland,Finland,False,Finland,Europe,False,False,Finland,exact_wb_name,1.0
+FJI,East Asia & Pacific,Upper middle income,Fiji,Fiji,False,Fiji,Western Pacific,False,False,Fiji,exact_wb_name,1.0
+FRA,Europe & Central Asia,High income,France,France,False,France,Europe,False,False,France,exact_wb_name,1.0
+FRO,Europe & Central Asia,High income,Faroe Islands,Faroe Islands,False,Faroe Islands,Europe,False,False,,,
+FSM,East Asia & Pacific,Upper middle income,"Micronesia, Fed. Sts.","Micronesia, Fed. Sts.",False,Micronesia (Federated States of),Western Pacific,False,True,Federated States of Micronesia,alias_table,1.0
+GAB,Sub-Saharan Africa,Upper middle income,Gabon,Gabon,False,Gabon,Africa,True,False,Gabon,exact_wb_name,1.0
+GBR,Europe & Central Asia,High income,United Kingdom,United Kingdom,False,United Kingdom of Great Britain and Northern Ireland,Europe,False,True,United Kingdom,exact_wb_name,1.0
+GEO,Europe & Central Asia,Upper middle income,Georgia,Georgia,False,Georgia,Europe,False,False,Georgia,exact_wb_name,1.0
+GHA,Sub-Saharan Africa,Lower middle income,Ghana,Ghana,False,Ghana,Africa,True,False,Ghana,exact_wb_name,1.0
+GIB,Europe & Central Asia,High income,Gibraltar,Gibraltar,False,Gibraltar,Europe,False,False,,,
+GIN,Sub-Saharan Africa,Lower middle income,Guinea,Guinea,False,Guinea,Africa,True,False,Guinea,exact_wb_name,1.0
+GMB,Sub-Saharan Africa,Low income,"Gambia, The","Gambia, The",False,Gambia,Africa,True,True,Gambia,exact_wb_name,1.0
+GNB,Sub-Saharan Africa,Low income,Guinea-Bissau,Guinea-Bissau,False,Guinea-Bissau,Africa,True,False,Guinea-Bissau,exact_wb_name,1.0
+GNQ,Sub-Saharan Africa,Upper middle income,Equatorial Guinea,Equatorial Guinea,False,Equatorial Guinea,Africa,True,False,Equatorial Guinea,exact_wb_name,1.0
+GRC,Europe & Central Asia,High income,Greece,Greece,False,Greece,Europe,False,False,Greece,exact_wb_name,1.0
+GRD,Latin America & Caribbean,Upper middle income,Grenada,Grenada,False,Grenada,Americas,False,False,Grenada,exact_wb_name,1.0
+GRL,Europe & Central Asia,High income,Greenland,Greenland,False,Greenland,Europe,False,False,,,
+GTM,Latin America & Caribbean,Upper middle income,Guatemala,Guatemala,False,Guatemala,Americas,False,False,Guatemala,exact_wb_name,1.0
+GUM,East Asia & Pacific,High income,Guam,Guam,False,Guam,Western Pacific,False,False,,,
+GUY,Latin America & Caribbean,High income,Guyana,Guyana,False,Guyana,Americas,False,False,Guyana,exact_wb_name,1.0
+HKG,East Asia & Pacific,High income,"Hong Kong SAR, China","Hong Kong SAR, China",False,"China, Hong Kong Special Administrative Region",,False,True,,,
+HND,Latin America & Caribbean,Lower middle income,Honduras,Honduras,False,Honduras,Americas,False,False,Honduras,exact_wb_name,1.0
+HRV,Europe & Central Asia,High income,Croatia,Croatia,False,Croatia,Europe,False,False,Croatia,exact_wb_name,1.0
+HTI,Latin America & Caribbean,Lower middle income,Haiti,Haiti,False,Haiti,Americas,False,False,Haiti,exact_wb_name,1.0
+HUN,Europe & Central Asia,High income,Hungary,Hungary,False,Hungary,Europe,False,False,Hungary,exact_wb_name,1.0
+IDN,East Asia & Pacific,Upper middle income,Indonesia,Indonesia,False,Indonesia,Western Pacific,False,False,Indonesia,exact_wb_name,1.0
+IMN,Europe & Central Asia,High income,Isle of Man,Isle of Man,False,Isle of Man,Europe,False,False,,,
+IND,South Asia,Lower middle income,India,India,False,India,South-East Asia,False,False,India,exact_wb_name,1.0
+IRL,Europe & Central Asia,High income,Ireland,Ireland,False,Ireland,Europe,False,False,Ireland,exact_wb_name,1.0
+IRN,Middle East & North Africa,Upper middle income,"Iran, Islamic Rep.","Iran, Islamic Rep.",False,Iran (Islamic Republic of),Eastern Mediterranean,True,True,Iran,fuzzy_auto,1.0
+IRQ,Middle East & North Africa,Upper middle income,Iraq,Iraq,False,Iraq,Eastern Mediterranean,True,False,Iraq,exact_wb_name,1.0
+ISL,Europe & Central Asia,High income,Iceland,Iceland,False,Iceland,Europe,False,False,Iceland,exact_wb_name,1.0
+ISR,Middle East & North Africa,High income,Israel,Israel,False,Israel,Europe,True,False,Israel,exact_wb_name,1.0
+ITA,Europe & Central Asia,High income,Italy,Italy,False,Italy,Europe,False,False,Italy,exact_wb_name,1.0
+JAM,Latin America & Caribbean,Upper middle income,Jamaica,Jamaica,False,Jamaica,Americas,False,False,Jamaica,exact_wb_name,1.0
+JOR,Middle East & North Africa,Upper middle income,Jordan,Jordan,False,Jordan,Eastern Mediterranean,True,False,Jordan,exact_wb_name,1.0
+JPN,East Asia & Pacific,High income,Japan,Japan,False,Japan,Western Pacific,False,False,Japan,exact_wb_name,1.0
+KAZ,Europe & Central Asia,Upper middle income,Kazakhstan,Kazakhstan,False,Kazakhstan,Europe,False,False,Kazakhstan,exact_wb_name,1.0
+KEN,Sub-Saharan Africa,Lower middle income,Kenya,Kenya,False,Kenya,Africa,True,False,Kenya,exact_wb_name,1.0
+KGZ,Europe & Central Asia,Lower middle income,Kyrgyz Republic,Kyrgyz Republic,False,Kyrgyzstan,Europe,False,True,Kyrgyzstan,exact_who_name,1.0
+KHM,East Asia & Pacific,Lower middle income,Cambodia,Cambodia,False,Cambodia,Western Pacific,False,False,Cambodia,exact_wb_name,1.0
+KIR,East Asia & Pacific,Lower middle income,Kiribati,Kiribati,False,Kiribati,Western Pacific,False,False,Kiribati,exact_wb_name,1.0
+KNA,Latin America & Caribbean,High income,St. Kitts and Nevis,St. Kitts and Nevis,False,Saint Kitts and Nevis,Americas,False,True,Saint Kitts and Nevis,exact_wb_name,1.0
+KOR,East Asia & Pacific,High income,"Korea, Rep.","Korea, Rep.",False,Republic of Korea,Western Pacific,False,True,South Korea,alias_table,1.0
+KWT,Middle East & North Africa,High income,Kuwait,Kuwait,False,Kuwait,Eastern Mediterranean,True,False,Kuwait,exact_wb_name,1.0
+LAO,East Asia & Pacific,Lower middle income,Lao PDR,Lao PDR,False,Lao People's Democratic Republic,Western Pacific,False,True,Laos,alias_table,1.0
+LBN,Middle East & North Africa,Lower middle income,Lebanon,Lebanon,False,Lebanon,Eastern Mediterranean,True,False,Lebanon,exact_wb_name,1.0
+LBR,Sub-Saharan Africa,Low income,Liberia,Liberia,False,Liberia,Africa,True,False,Liberia,exact_wb_name,1.0
+LBY,Middle East & North Africa,Upper middle income,Libya,Libya,False,Libya,Eastern Mediterranean,True,False,Libya,exact_wb_name,1.0
+LCA,Latin America & Caribbean,Upper middle income,St. Lucia,St. Lucia,False,Saint Lucia,Americas,False,True,Saint Lucia,exact_wb_name,1.0
+LIE,Europe & Central Asia,High income,Liechtenstein,Liechtenstein,False,Liechtenstein,Europe,False,False,,,
+LKA,South Asia,Upper middle income,Sri Lanka,Sri Lanka,False,Sri Lanka,South-East Asia,False,False,Sri Lanka,exact_wb_name,1.0
+LSO,Sub-Saharan Africa,Lower middle income,Lesotho,Lesotho,False,Lesotho,Africa,True,False,Lesotho,exact_wb_name,1.0
+LTU,Europe & Central Asia,High income,Lithuania,Lithuania,False,Lithuania,Europe,False,False,Lithuania,exact_wb_name,1.0
+LUX,Europe & Central Asia,High income,Luxembourg,Luxembourg,False,Luxembourg,Europe,False,False,Luxembourg,exact_wb_name,1.0
+LVA,Europe & Central Asia,High income,Latvia,Latvia,False,Latvia,Europe,False,False,Latvia,exact_wb_name,1.0
+MAC,East Asia & Pacific,High income,"Macao SAR, China","Macao SAR, China",False,"China, Macao Special Administrative Region",,False,True,,,
+MAF,Latin America & Caribbean,High income,St. Martin (French part),St. Martin (French part),False,,,False,False,,,
+MAR,Middle East & North Africa,Lower middle income,Morocco,Morocco,False,Morocco,Eastern Mediterranean,True,False,Morocco,exact_wb_name,1.0
+MCO,Europe & Central Asia,High income,Monaco,Monaco,False,Monaco,Europe,False,False,Monaco,exact_wb_name,1.0
+MDA,Europe & Central Asia,Upper middle income,Moldova,Moldova,False,Republic of Moldova,Europe,False,True,Moldova,exact_wb_name,1.0
+MDG,Sub-Saharan Africa,Low income,Madagascar,Madagascar,False,Madagascar,Africa,True,False,Madagascar,exact_wb_name,1.0
+MDV,South Asia,Upper middle income,Maldives,Maldives,False,Maldives,South-East Asia,False,False,Maldives,exact_wb_name,1.0
+MEX,Latin America & Caribbean,Upper middle income,Mexico,Mexico,False,Mexico,Americas,False,False,Mexico,exact_wb_name,1.0
+MHL,East Asia & Pacific,Upper middle income,Marshall Islands,Marshall Islands,False,Marshall Islands,Western Pacific,False,False,Marshall Islands,exact_wb_name,1.0
+MKD,Europe & Central Asia,Upper middle income,North Macedonia,North Macedonia,False,North Macedonia,Europe,False,False,North Macedonia,exact_wb_name,1.0
+MLI,Sub-Saharan Africa,Low income,Mali,Mali,False,Mali,Africa,True,False,Mali,exact_wb_name,1.0
+MLT,Middle East & North Africa,High income,Malta,Malta,False,Malta,Europe,False,False,Malta,exact_wb_name,1.0
+MMR,East Asia & Pacific,Lower middle income,Myanmar,Myanmar,False,Myanmar,South-East Asia,False,False,Myanmar,exact_wb_name,1.0
+MNE,Europe & Central Asia,Upper middle income,Montenegro,Montenegro,False,Montenegro,Europe,False,False,Montenegro,exact_wb_name,1.0
+MNG,East Asia & Pacific,Upper middle income,Mongolia,Mongolia,False,Mongolia,Western Pacific,False,False,Mongolia,exact_wb_name,1.0
+MNP,East Asia & Pacific,High income,Northern Mariana Islands,Northern Mariana Islands,False,Northern Mariana Islands,Western Pacific,False,False,,,
+MOZ,Sub-Saharan Africa,Low income,Mozambique,Mozambique,False,Mozambique,Africa,True,False,Mozambique,exact_wb_name,1.0
+MRT,Sub-Saharan Africa,Lower middle income,Mauritania,Mauritania,False,Mauritania,Africa,True,False,Mauritania,exact_wb_name,1.0
+MUS,Sub-Saharan Africa,Upper middle income,Mauritius,Mauritius,False,Mauritius,Africa,True,False,Mauritius,exact_wb_name,1.0
+MWI,Sub-Saharan Africa,Low income,Malawi,Malawi,False,Malawi,Africa,True,False,Malawi,exact_wb_name,1.0
+MYS,East Asia & Pacific,Upper middle income,Malaysia,Malaysia,False,Malaysia,Western Pacific,False,False,Malaysia,exact_wb_name,1.0
+NAM,Sub-Saharan Africa,Lower middle income,Namibia,Namibia,False,Namibia,Africa,True,False,Namibia,exact_wb_name,1.0
+NCL,East Asia & Pacific,High income,New Caledonia,New Caledonia,False,New Caledonia,Western Pacific,False,False,,,
+NER,Sub-Saharan Africa,Low income,Niger,Niger,False,Niger,Africa,True,False,Niger,exact_wb_name,1.0
+NGA,Sub-Saharan Africa,Lower middle income,Nigeria,Nigeria,False,Nigeria,Africa,True,False,Nigeria,exact_wb_name,1.0
+NIC,Latin America & Caribbean,Lower middle income,Nicaragua,Nicaragua,False,Nicaragua,Americas,False,False,Nicaragua,exact_wb_name,1.0
+NLD,Europe & Central Asia,High income,Netherlands,Netherlands,False,Netherlands (Kingdom of the),Europe,False,True,Netherlands,exact_wb_name,1.0
+NOR,Europe & Central Asia,High income,Norway,Norway,False,Norway,Europe,False,False,Norway,exact_wb_name,1.0
+NPL,South Asia,Lower middle income,Nepal,Nepal,False,Nepal,South-East Asia,False,False,Nepal,exact_wb_name,1.0
+NRU,East Asia & Pacific,High income,Naoero,Naoero,False,Naoero,Western Pacific,False,False,Nauru,alias_table,1.0
+NZL,East Asia & Pacific,High income,New Zealand,New Zealand,False,New Zealand,Western Pacific,False,False,New Zealand,exact_wb_name,1.0
+OMN,Middle East & North Africa,High income,Oman,Oman,False,Oman,Eastern Mediterranean,True,False,Oman,exact_wb_name,1.0
+PAK,Middle East & North Africa,Lower middle income,Pakistan,Pakistan,False,Pakistan,Eastern Mediterranean,False,False,Pakistan,exact_wb_name,1.0
+PAN,Latin America & Caribbean,High income,Panama,Panama,False,Panama,Americas,False,False,Panama,exact_wb_name,1.0
+PER,Latin America & Caribbean,Upper middle income,Peru,Peru,False,Peru,Americas,False,False,Peru,exact_wb_name,1.0
+PHL,East Asia & Pacific,Upper middle income,Philippines,Philippines,False,Philippines,Western Pacific,False,False,Philippines,exact_wb_name,1.0
+PLW,East Asia & Pacific,High income,Palau,Palau,False,Palau,Western Pacific,False,False,Palau,exact_wb_name,1.0
+PNG,East Asia & Pacific,Lower middle income,Papua New Guinea,Papua New Guinea,False,Papua New Guinea,Western Pacific,False,False,Papua New Guinea,exact_wb_name,1.0
+POL,Europe & Central Asia,High income,Poland,Poland,False,Poland,Europe,False,False,Poland,exact_wb_name,1.0
+PRI,Latin America & Caribbean,High income,Puerto Rico (US),Puerto Rico (US),False,Puerto Rico,Americas,False,True,,,
+PRK,East Asia & Pacific,Low income,"Korea, Dem. People's Rep.","Korea, Dem. People's Rep.",False,Democratic People's Republic of Korea,South-East Asia,False,True,,,
+PRT,Europe & Central Asia,High income,Portugal,Portugal,False,Portugal,Europe,False,False,Portugal,exact_wb_name,1.0
+PRY,Latin America & Caribbean,Upper middle income,Paraguay,Paraguay,False,Paraguay,Americas,False,False,Paraguay,exact_wb_name,1.0
+PSE,Middle East & North Africa,Lower middle income,West Bank and Gaza,West Bank and Gaza,False,"occupied Palestinian territory, including east Jerusalem",Eastern Mediterranean,True,True,Palestine,alias_table,1.0
+PYF,East Asia & Pacific,High income,French Polynesia,French Polynesia,False,French Polynesia,Western Pacific,False,False,,,
+QAT,Middle East & North Africa,High income,Qatar,Qatar,False,Qatar,Eastern Mediterranean,True,False,Qatar,exact_wb_name,1.0
+ROU,Europe & Central Asia,High income,Romania,Romania,False,Romania,Europe,False,False,Romania,exact_wb_name,1.0
+RUS,Europe & Central Asia,High income,Russian Federation,Russian Federation,False,Russian Federation,Europe,False,False,Russia,alias_table,1.0
+RWA,Sub-Saharan Africa,Low income,Rwanda,Rwanda,False,Rwanda,Africa,True,False,Rwanda,exact_wb_name,1.0
+SAU,Middle East & North Africa,High income,Saudi Arabia,Saudi Arabia,False,Saudi Arabia,Eastern Mediterranean,True,False,Saudi Arabia,exact_wb_name,1.0
+SDN,Sub-Saharan Africa,Low income,Sudan,Sudan,False,Sudan,Eastern Mediterranean,True,False,Sudan,exact_wb_name,1.0
+SEN,Sub-Saharan Africa,Lower middle income,Senegal,Senegal,False,Senegal,Africa,True,False,Senegal,exact_wb_name,1.0
+SGP,East Asia & Pacific,High income,Singapore,Singapore,False,Singapore,Western Pacific,False,False,Singapore,exact_wb_name,1.0
+SLB,East Asia & Pacific,Lower middle income,Solomon Islands,Solomon Islands,False,Solomon Islands,Western Pacific,False,False,Solomon Islands,exact_wb_name,1.0
+SLE,Sub-Saharan Africa,Low income,Sierra Leone,Sierra Leone,False,Sierra Leone,Africa,True,False,Sierra Leone,exact_wb_name,1.0
+SLV,Latin America & Caribbean,Upper middle income,El Salvador,El Salvador,False,El Salvador,Americas,False,False,El Salvador,exact_wb_name,1.0
+SMR,Europe & Central Asia,High income,San Marino,San Marino,False,San Marino,Europe,False,False,San Marino,exact_wb_name,1.0
+SOM,Sub-Saharan Africa,Low income,"Somalia, Fed. Rep.","Somalia, Fed. Rep.",False,Somalia,Eastern Mediterranean,True,True,Somalia,exact_who_name,1.0
+SRB,Europe & Central Asia,Upper middle income,Serbia,Serbia,False,Serbia,Europe,False,False,Serbia,exact_wb_name,1.0
+SSD,Sub-Saharan Africa,Low income,South Sudan,South Sudan,False,South Sudan,Africa,True,False,South Sudan,exact_wb_name,1.0
+STP,Sub-Saharan Africa,Lower middle income,São Tomé and Principe,Sao Tome and Principe,False,Sao Tome and Principe,Africa,True,False,São Tomé and Príncipe,exact_wb_name,1.0
+SUR,Latin America & Caribbean,Upper middle income,Suriname,Suriname,False,Suriname,Americas,False,False,Suriname,exact_wb_name,1.0
+SVK,Europe & Central Asia,High income,Slovak Republic,Slovak Republic,False,Slovakia,Europe,False,True,Slovakia,exact_who_name,1.0
+SVN,Europe & Central Asia,High income,Slovenia,Slovenia,False,Slovenia,Europe,False,False,Slovenia,exact_wb_name,1.0
+SWE,Europe & Central Asia,High income,Sweden,Sweden,False,Sweden,Europe,False,False,Sweden,exact_wb_name,1.0
+SWZ,Sub-Saharan Africa,Lower middle income,Eswatini,Eswatini,False,Eswatini,Africa,True,False,Eswatini,exact_wb_name,1.0
+SXM,Latin America & Caribbean,High income,Sint Maarten (Dutch part),Sint Maarten (Dutch part),False,Sint Maarten (Dutch part),Americas,False,False,,,
+SYC,Sub-Saharan Africa,High income,Seychelles,Seychelles,False,Seychelles,Africa,True,False,Seychelles,exact_wb_name,1.0
+SYR,Middle East & North Africa,Low income,Syrian Arab Republic,Syrian Arab Republic,False,Syrian Arab Republic,Eastern Mediterranean,True,False,Syria,fuzzy_auto,0.909
+TCA,Latin America & Caribbean,High income,Turks and Caicos Islands,Turks and Caicos Islands,False,Turks and Caicos Islands,Americas,False,False,,,
+TCD,Sub-Saharan Africa,Low income,Chad,Chad,False,Chad,Africa,True,False,Chad,exact_wb_name,1.0
+TGO,Sub-Saharan Africa,Lower middle income,Togo,Togo,False,Togo,Africa,True,False,Togo,exact_wb_name,1.0
+THA,East Asia & Pacific,Upper middle income,Thailand,Thailand,False,Thailand,South-East Asia,False,False,Thailand,exact_wb_name,1.0
+TJK,Europe & Central Asia,Lower middle income,Tajikistan,Tajikistan,False,Tajikistan,Europe,False,False,Tajikistan,exact_wb_name,1.0
+TKM,Europe & Central Asia,Upper middle income,Turkmenistan,Turkmenistan,False,Turkmenistan,Europe,False,False,Turkmenistan,exact_wb_name,1.0
+TLS,East Asia & Pacific,Lower middle income,Timor-Leste,Timor-Leste,False,Timor-Leste,South-East Asia,False,False,Timor-Leste,exact_wb_name,1.0
+TON,East Asia & Pacific,Upper middle income,Tonga,Tonga,False,Tonga,Western Pacific,False,False,Tonga,exact_wb_name,1.0
+TTO,Latin America & Caribbean,High income,Trinidad and Tobago,Trinidad and Tobago,False,Trinidad and Tobago,Americas,False,False,Trinidad and Tobago,exact_wb_name,1.0
+TUN,Middle East & North Africa,Lower middle income,Tunisia,Tunisia,False,Tunisia,Eastern Mediterranean,True,False,Tunisia,exact_wb_name,1.0
+TUR,Europe & Central Asia,Upper middle income,Türkiye,Turkiye,False,Türkiye,Europe,False,True,Turkey,fuzzy_manual_review,0.769
+TUV,East Asia & Pacific,Upper middle income,Tuvalu,Tuvalu,False,Tuvalu,Western Pacific,False,False,Tuvalu,exact_wb_name,1.0
+TZA,Sub-Saharan Africa,Lower middle income,Tanzania,Tanzania,False,United Republic of Tanzania,Africa,True,True,Tanzania,exact_wb_name,1.0
+UGA,Sub-Saharan Africa,Low income,Uganda,Uganda,False,Uganda,Africa,True,False,Uganda,exact_wb_name,1.0
+UKR,Europe & Central Asia,Upper middle income,Ukraine,Ukraine,False,Ukraine,Europe,False,False,Ukraine,exact_wb_name,1.0
+URY,Latin America & Caribbean,High income,Uruguay,Uruguay,False,Uruguay,Americas,False,False,Uruguay,exact_wb_name,1.0
+USA,North America,High income,United States,United States,False,United States of America,Americas,False,True,United States,exact_wb_name,1.0
+UZB,Europe & Central Asia,Lower middle income,Uzbekistan,Uzbekistan,False,Uzbekistan,Europe,False,False,Uzbekistan,exact_wb_name,1.0
+VCT,Latin America & Caribbean,Upper middle income,St. Vincent and the Grenadines,St. Vincent and the Grenadines,False,Saint Vincent and the Grenadines,Americas,False,True,Saint Vincent and the Grenadines,exact_wb_name,1.0
+VEN,Latin America & Caribbean,Lower middle income,"Venezuela, RB","Venezuela, RB",False,Venezuela (Bolivarian Republic of),Americas,False,True,Venezuela,fuzzy_manual_review,0.857
+VGB,Latin America & Caribbean,High income,British Virgin Islands,British Virgin Islands,False,British Virgin Islands,Americas,False,False,,,
+VIR,Latin America & Caribbean,High income,Virgin Islands (US),Virgin Islands (U.S.),False,Virgin Islands (USA),Americas,False,True,,,
+VNM,East Asia & Pacific,Upper middle income,Viet Nam,Viet Nam,False,Viet Nam,Western Pacific,False,False,Vietnam,fuzzy_auto,0.933
+VUT,East Asia & Pacific,Lower middle income,Vanuatu,Vanuatu,False,Vanuatu,Western Pacific,False,False,Vanuatu,exact_wb_name,1.0
+WSM,East Asia & Pacific,Upper middle income,Samoa,Samoa,False,Samoa,Western Pacific,False,False,Samoa,exact_wb_name,1.0
+XKX,Europe & Central Asia,Upper middle income,Kosovo,Kosovo,False,Kosovo (in accordance with UN Security Council resolution 1244 (1999)),,False,True,,,
+YEM,Middle East & North Africa,Low income,"Yemen, Rep.","Yemen, Rep.",False,Yemen,Eastern Mediterranean,True,True,Yemen,exact_who_name,1.0
+ZAF,Sub-Saharan Africa,Upper middle income,South Africa,South Africa,False,South Africa,Africa,True,False,South Africa,exact_wb_name,1.0
+ZMB,Sub-Saharan Africa,Lower middle income,Zambia,Zambia,False,Zambia,Africa,True,False,Zambia,exact_wb_name,1.0
+ZWE,Sub-Saharan Africa,Lower middle income,Zimbabwe,Zimbabwe,False,Zimbabwe,Africa,True,False,Zimbabwe,exact_wb_name,1.0

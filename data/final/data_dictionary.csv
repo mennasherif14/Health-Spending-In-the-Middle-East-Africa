@@ -1,0 +1,41 @@
+column,dtype,unit,description,allowed_values,source,missing_pct,missing_means
+iso3,str,code,ISO 3166-1 alpha-3 country code (World Bank / WHO code),key; 3 capital letters,WB + WHO,0.0,
+country_name,str,text,Country name as published by the World Bank,,WB,0.0,
+who_name,str,text,Country name as published by WHO (DIMENSION/COUNTRY Title),,WHO,0.0,
+wb_region,str,category,World Bank region (Metadata_Country),Middle East & North Africa | Sub-Saharan Africa,WB,0.0,
+year,int64,year,Calendar year of the observation (WHO TimeDim / WB year column),2000-2023; key,WB + WHO,0.0,
+che_pc_usd,float64,current US$,"Current health expenditure per person - preferred source value (see _source), gaps <= 3 years interpolated",>= 0,WB SH.XPD.CHEX.PC.CD / WHO GHED_CHE_pc_US_SHA2011,2.63,not reported by the source (NOT zero)
+che_pc_usd_source,string,category,Origin of che_pc_usd,WHO | WB | interpolated | empty = missing,pipeline,2.63,
+che_pc_usd_raw_ref,string,reference,"Pointer to the raw record of che_pc_usd (file, line/Id, year) or the interpolation bounds",,pipeline,2.63,
+che_pc_const_usd_2023,float64,constant 2023 US$,Health expenditure per person in constant 2023 US$ = che_pc_usd x US GDP deflator[2023] / deflator[year],>= 0,"derived (WB NY.GDP.DEFL.ZS, USA)",2.63,not reported by the source (NOT zero)
+che_pc_ppp,float64,current international $ (PPP),"Current health expenditure per person, purchasing power parity - preferred source value (see _source), gaps <= 3 years interpolated",>= 0,WB SH.XPD.CHEX.PP.CD (WHO API has no PPP records),2.63,not reported by the source (NOT zero)
+che_pc_ppp_source,string,category,Origin of che_pc_ppp,WHO | WB | interpolated | empty = missing,pipeline,2.63,
+che_pc_ppp_raw_ref,string,reference,"Pointer to the raw record of che_pc_ppp (file, line/Id, year) or the interpolation bounds",,pipeline,2.63,
+gghe_share_che,float64,% (0-100),"Domestic general government health expenditure as share of current health expenditure - preferred source value (see _source), gaps <= 3 years interpolated",0-100,WB SH.XPD.GHED.CH.ZS / WHO GHED_GGHE-DCHE_SHA2011,2.63,not reported by the source (NOT zero)
+gghe_share_che_source,string,category,Origin of gghe_share_che,WHO | WB | interpolated | empty = missing,pipeline,2.63,
+gghe_share_che_raw_ref,string,reference,"Pointer to the raw record of gghe_share_che (file, line/Id, year) or the interpolation bounds",,pipeline,2.63,
+che_gdp_pct,float64,% of GDP (0-100),"Current health expenditure as share of GDP - preferred source value (see _source), gaps <= 3 years interpolated",0-100,WB SH.XPD.CHEX.GD.ZS / WHO GHED_CHEGDP_SHA2011,2.63,not reported by the source (NOT zero)
+che_gdp_pct_source,string,category,Origin of che_gdp_pct,WHO | WB | interpolated | empty = missing,pipeline,2.63,
+che_gdp_pct_raw_ref,string,reference,"Pointer to the raw record of che_gdp_pct (file, line/Id, year) or the interpolation bounds",,pipeline,2.63,
+life_expectancy,float64,years,"Life expectancy at birth, both sexes - preferred source value (see _source), gaps <= 3 years interpolated",10-100,WB SP.DYN.LE00.IN (UN WPP) / WHO WHOSIS_000001 (WHO life tables),0.0,not reported by the source (NOT zero)
+life_expectancy_source,string,category,Origin of life_expectancy,WHO | WB | interpolated | empty = missing,pipeline,0.0,
+life_expectancy_raw_ref,string,reference,"Pointer to the raw record of life_expectancy (file, line/Id, year) or the interpolation bounds",,pipeline,0.0,
+under5_mortality,float64,"deaths per 1,000 live births","Under-five mortality rate, both sexes - preferred source value (see _source), gaps <= 3 years interpolated",0-1000,WB SH.DYN.MORT / WHO MDG_0000000007 (both UN IGME),0.0,not reported by the source (NOT zero)
+under5_mortality_source,string,category,Origin of under5_mortality,WHO | WB | interpolated | empty = missing,pipeline,0.0,
+under5_mortality_raw_ref,string,reference,"Pointer to the raw record of under5_mortality (file, line/Id, year) or the interpolation bounds",,pipeline,0.0,
+wb_che_pc_usd,float64,current US$,"Current health expenditure per person - value reported by the World Bank (observed, never filled)",>= 0,WB,2.63,not reported by the source (NOT zero)
+wb_che_pc_ppp,float64,current international $ (PPP),"Current health expenditure per person, purchasing power parity - value reported by the World Bank (observed, never filled)",>= 0,WB,2.63,not reported by the source (NOT zero)
+wb_gghe_share_che,float64,% (0-100),"Domestic general government health expenditure as share of current health expenditure - value reported by the World Bank (observed, never filled)",0-100,WB,2.63,not reported by the source (NOT zero)
+wb_che_gdp_pct,float64,% of GDP (0-100),"Current health expenditure as share of GDP - value reported by the World Bank (observed, never filled)",0-100,WB,2.63,not reported by the source (NOT zero)
+wb_life_expectancy,float64,years,"Life expectancy at birth, both sexes - value reported by the World Bank (observed, never filled)",10-100,WB,0.0,not reported by the source (NOT zero)
+wb_under5_mortality,float64,"deaths per 1,000 live births","Under-five mortality rate, both sexes - value reported by the World Bank (observed, never filled)",0-1000,WB,0.0,not reported by the source (NOT zero)
+who_che_pc_usd,float64,current US$,"Current health expenditure per person - value reported by WHO (observed, never filled)",>= 0,WHO,2.63,not reported by the source (NOT zero)
+who_gghe_share_che,float64,% (0-100),"Domestic general government health expenditure as share of current health expenditure - value reported by WHO (observed, never filled)",0-100,WHO,2.63,not reported by the source (NOT zero)
+who_che_gdp_pct,float64,% of GDP (0-100),"Current health expenditure as share of GDP - value reported by WHO (observed, never filled)",0-100,WHO,2.63,not reported by the source (NOT zero)
+who_life_expectancy,float64,years,"Life expectancy at birth, both sexes - value reported by WHO (observed, never filled)",10-100,WHO,0.0,not reported by the source (NOT zero)
+who_under5_mortality,float64,"deaths per 1,000 live births","Under-five mortality rate, both sexes - value reported by WHO (observed, never filled)",0-1000,WHO,0.0,not reported by the source (NOT zero)
+merge_status,str,category,Result of the WB x WHO merge for this country-year,both | wb_only | who_only,pipeline,0.0,
+wb_who_diff_gt10pct,str,text,Indicators where |WB - WHO| / WHO > 10 % in this country-year (';'-separated),,pipeline,96.81,
+wiki_che_pc_ppp,float64,current international $ (PPP),"Health spending per person in PPP $ from the Wikipedia WHO table (rounded, via Our World in Data)",>= 0; only in the year shown on Wikipedia,Wikipedia Table 2,95.83,not reported by the source (NOT zero)
+pct_diff_wiki_vs_wb,float64,%,(wiki_che_pc_ppp - wb_che_pc_ppp) / wb_che_pc_ppp x 100,,pipeline,95.83,not reported by the source (NOT zero)
+wiki_raw_ref,str,reference,Row number in the Wikipedia WHO table,,Wikipedia,95.83,

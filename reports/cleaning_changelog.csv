@@ -1,0 +1,59 @@
+step,stage,source,column,rule,rows_affected,before_example,after_example
+T1,transform,WB,year columns (che_pc_usd),melt 66 year columns (1960-2025) into rows,17556,"wide (266, 70)","long (17556, 10)"
+T1,transform,WB,year columns (che_pc_ppp),melt 66 year columns (1960-2025) into rows,17556,"wide (266, 70)","long (17556, 10)"
+T1,transform,WB,year columns (gghe_share_che),melt 66 year columns (1960-2025) into rows,17556,"wide (266, 70)","long (17556, 10)"
+T1,transform,WB,year columns (che_gdp_pct),melt 66 year columns (1960-2025) into rows,17556,"wide (266, 70)","long (17556, 10)"
+T1,transform,WB,year columns (life_expectancy),melt 66 year columns (1960-2025) into rows,17556,"wide (266, 70)","long (17556, 10)"
+T1,transform,WB,year columns (under5_mortality),melt 66 year columns (1960-2025) into rows,17556,"wide (266, 70)","long (17556, 10)"
+T1,transform,WB,year columns (deflator),melt 66 year columns (1960-2025) into rows,17556,"wide (266, 70)","long (17556, 10)"
+T2,transform,WHO,"Date, TimeDimensionBegin (che_pc_usd)",parse explicit ISO formats with offsets and convert to UTC; year taken from TimeDim,4849,2025-12-05T13:23:08.677+01:00,2025-12-05T12:23:08.677000Z
+T3,transform,WHO,TimeDimensionBegin (che_pc_usd),UTC conversion moves 1 Jan 00:00+01:00 into the previous year; NOT used as the year,4849,2010-01-01T00:00:00+01:00,2009-12-31T23:00:00.000000Z
+T2,transform,WHO,"Date, TimeDimensionBegin (gghe_share_che)",parse explicit ISO formats with offsets and convert to UTC; year taken from TimeDim,4852,2025-12-05T13:23:08.677+01:00,2025-12-05T12:23:08.677000Z
+T3,transform,WHO,TimeDimensionBegin (gghe_share_che),UTC conversion moves 1 Jan 00:00+01:00 into the previous year; NOT used as the year,4852,2007-01-01T00:00:00+01:00,2006-12-31T23:00:00.000000Z
+T2,transform,WHO,"Date, TimeDimensionBegin (che_gdp_pct)",parse explicit ISO formats with offsets and convert to UTC; year taken from TimeDim,4852,2025-12-05T13:23:08.677+01:00,2025-12-05T12:23:08.677000Z
+T3,transform,WHO,TimeDimensionBegin (che_gdp_pct),UTC conversion moves 1 Jan 00:00+01:00 into the previous year; NOT used as the year,4852,2005-01-01T00:00:00+01:00,2004-12-31T23:00:00.000000Z
+T2,transform,WHO,"Date, TimeDimensionBegin (life_expectancy)",parse explicit ISO formats with offsets and convert to UTC; year taken from TimeDim,14112,2026-10-01T16:11:13.08+02:00,2026-10-01T14:11:13.080000Z
+T3,transform,WHO,TimeDimensionBegin (life_expectancy),UTC conversion moves 1 Jan 00:00+01:00 into the previous year; NOT used as the year,14112,2008-01-01T00:00:00+01:00,2007-12-31T23:00:00.000000Z
+T2,transform,WHO,"Date, TimeDimensionBegin (under5_mortality)",parse explicit ISO formats with offsets and convert to UTC; year taken from TimeDim,30648,2026-08-05T14:54:28.66+02:00,2026-08-05T12:54:28.660000Z
+T3,transform,WHO,TimeDimensionBegin (under5_mortality),UTC conversion moves 1 Jan 00:00+01:00 into the previous year; NOT used as the year,30648,2005-01-01T00:00:00+01:00,2004-12-31T23:00:00.000000Z
+C6,clean,WB,NY.GDP.DEFL.ZS,"keep only USA row of the deflator file (reference series, not panel data)",66,17556 cells,66 US values 1960-2025
+C0,clean,WB,value,"empty year cells are missing values (not records); kept as NaN, never 0",51761,"""""",NaN
+C1,clean,WB,iso3,"Region empty in Metadata_Country -> aggregate (e.g. AFE, ARB, WLD)",9414,iso3=AFE; wb_name=Africa Eastern and Southern; indicator=che_pc_usd; year=2000; value=42.7649736223739,moved to data/rejected
+C2a,clean,WB,iso3,"scope.exclude_iso3 = ['AFG', 'PAK', 'MLT']",670,iso3=MLT; wb_name=Malta; indicator=che_pc_usd; year=2000; value=647.10150146,moved to data/rejected
+C2b,clean,WB,iso3,"World Bank region not in ['Middle East & North Africa', 'Sub-Saharan Africa']",28578,iso3=ALB; wb_name=Albania; indicator=che_pc_usd; year=2000; value=65.47674561,moved to data/rejected
+C3,clean,WB,year,keep 2000-2023,5293,iso3=AGO; wb_name=Angola; indicator=life_expectancy; year=1960; value=37.933,moved to data/rejected
+C4,clean,WB,value,"spending < 0, shares outside 0-100, life expectancy outside 10-100, U5MR outside 0-1000",0,,moved to data/rejected
+C5,clean,WB,iso3+indicator+year,keep first occurrence,0,,moved to data/rejected
+W1,clean,WHO,SpatialDimType,"keep SpatialDimType == COUNTRY (drop REGION, WORLDBANKINCOMEGROUP, GLOBAL)",5112,who_id=2163373; iso3=EUR; indicator=che_pc_usd; year=2001; sex=None; spatial_type=REGION; value=1011.29275877,moved to data/rejected
+W2,clean,WHO,Dim1,indicators with a SEX dimension: keep SEX_BTSX only,18480,who_id=692; iso3=SOM; indicator=life_expectancy; year=2008; sex=SEX_MLE; spatial_type=COUNTRY; value=48.1,moved to data/rejected
+W2b,clean,WHO,Dim3,"extra dimension Dim3: keep ['WEALTHQUINTILE_TOTL'] (national total), drop sub-groups",12720,who_id=594; iso3=SLV; indicator=under5_mortality; year=2017; sex=SEX_BTSX; spatial_type=COUNTRY; value=9.261592198; Dim3=WEALTHQUINTILE_WQ5,moved to data/rejected
+W3a,clean,WHO,SpatialDim,WHO code has no World Bank counterpart,240,who_id=2729693; iso3=COK; indicator=che_pc_usd; year=2001; sex=None; spatial_type=COUNTRY; value=224.59558105,moved to data/rejected
+W3b,clean,WHO,SpatialDim,"scope.exclude_iso3 = ['AFG', 'PAK', 'MLT']",354,who_id=2221706; iso3=MLT; indicator=che_pc_usd; year=2011; sex=None; spatial_type=COUNTRY; value=1962.20556641,moved to data/rejected
+W3c,clean,WHO,SpatialDim,World Bank region of the code not in scope,14376,who_id=404; iso3=MDA; indicator=che_pc_usd; year=2010; sex=None; spatial_type=COUNTRY; value=198.28894043,moved to data/rejected
+W4,clean,WHO,NumericValue,record without NumericValue,0,,moved to data/rejected
+W5,clean,WHO,Value vs NumericValue,regex-parsed text Value must equal NumericValue within rounding; NumericValue is used,0,Value=2401.52; value=2401.52026367,no change (check only)
+W6,clean,WHO,TimeDim,keep 2000-2023 (API $filter already applied),0,,moved to data/rejected
+W7,clean,WHO,NumericValue,"spending < 0, shares outside 0-100, life expectancy outside 10-100, U5MR outside 0-1000",0,,moved to data/rejected
+W8,clean,WHO,SpatialDim+TimeDim,keep first occurrence,0,,moved to data/rejected
+K1,clean,Wikipedia,Location,strip footnote marks like [a] / [1] and non-breaking spaces,0,,
+K2,clean,Wikipedia,PPP $,remove thousands separators; '..'/empty -> NaN (not 0),100,"ppp_raw=1,465",ppp_value=1465.0
+K3,clean,Wikipedia,Location,country name -> ISO3 via exact_wb_name,170,source_name=Afghanistan,iso3=AFG
+K3,clean,Wikipedia,Location,country name -> ISO3 via alias_table,7,source_name=Ivory Coast,iso3=CIV
+K3,clean,Wikipedia,Location,country name -> ISO3 via fuzzy_manual_review,6,source_name=Brunei,iso3=BRN
+K3,clean,Wikipedia,Location,country name -> ISO3 via exact_who_name,6,source_name=Congo,iso3=COG
+K3,clean,Wikipedia,Location,country name -> ISO3 via fuzzy_auto,3,source_name=Iran,iso3=IRN
+K4,clean,Wikipedia,Location,fuzzy score in review band and no manual decision,0,,moved to data/rejected
+K5,clean,Wikipedia,Location,"no exact, alias or accepted fuzzy match",0,,moved to data/rejected
+K6a,clean,Wikipedia,iso3,"scope.exclude_iso3 = ['AFG', 'PAK', 'MLT']",3,wiki_row=1; location=Afghanistan; ppp_raw=330; year=2023,moved to data/rejected
+K6b,clean,Wikipedia,iso3,country outside Middle East & Africa,121,"wiki_row=2; location=Albania; ppp_raw=1,465; year=2023",moved to data/rejected
+K7,clean,Wikipedia,PPP $,no numeric value,0,,moved to data/rejected
+K8,clean,Wikipedia,PPP $,spending < 0,0,,moved to data/rejected
+K9,clean,Wikipedia,iso3,keep first,0,,moved to data/rejected
+I1,integrate,WB+WHO,che_pc_usd,use WHO (preferred); fall back to WB when missing,1589,0 cells from fallback source,che_pc_usd_source column
+I1,integrate,WB+WHO,che_pc_ppp,use WB (preferred); fall back to WHO when missing,1589,0 cells from fallback source,che_pc_ppp_source column
+I1,integrate,WB+WHO,gghe_share_che,use WHO (preferred); fall back to WB when missing,1589,0 cells from fallback source,gghe_share_che_source column
+I1,integrate,WB+WHO,che_gdp_pct,use WHO (preferred); fall back to WB when missing,1589,0 cells from fallback source,che_gdp_pct_source column
+I1,integrate,WB+WHO,life_expectancy,use WB (preferred); fall back to WHO when missing,1632,0 cells from fallback source,life_expectancy_source column
+I1,integrate,WB+WHO,under5_mortality,use WB (preferred); fall back to WHO when missing,1632,0 cells from fallback source,under5_mortality_source column
+C7,clean,WB+WHO,"che_pc_usd, che_pc_ppp, gghe_share_che, che_gdp_pct, life_expectancy, under5_mortality",linear interpolation of interior gaps <= 3 years; 0 longer gaps left missing,0,,
+A1,analysis,WB deflator,che_pc_const_usd_2023,che_pc_usd x US GDP deflator[2023] / deflator[year],1589,EGY 2013 current = [139.67],constant = [180.38]

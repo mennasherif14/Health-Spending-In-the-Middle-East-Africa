@@ -1,0 +1,125 @@
+wiki_row,location_raw,ppp_raw,year_raw,link_title,location,ppp_value,year,iso3,match_method,match_score,decision,reject_reason,reject_step
+1,Afghanistan,330,2023,Healthcare in Afghanistan,Afghanistan,330.0,2023,AFG,exact_wb_name,1.0,accepted (exact),excluded_by_config,K6a
+106,Malta,"5,706",2023,Healthcare in Malta,Malta,5706.0,2023,MLT,exact_wb_name,1.0,accepted (exact),excluded_by_config,K6a
+130,Pakistan,152,2023,Healthcare in Pakistan,Pakistan,152.0,2023,PAK,exact_wb_name,1.0,accepted (exact),excluded_by_config,K6a
+2,Albania,"1,465",2023,Healthcare in Albania,Albania,1465.0,2023,ALB,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+4,Andorra,"5,519",2023,Healthcare in Andorra,Andorra,5519.0,2023,AND,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+6,Antigua and Barbuda,"1,249",2023,Antigua and Barbuda,Antigua and Barbuda,1249.0,2023,ATG,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+7,Argentina,"3,089",2023,Healthcare in Argentina,Argentina,3089.0,2023,ARG,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+8,Armenia,"2,033",2023,Healthcare in Armenia,Armenia,2033.0,2023,ARM,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+9,Australia,"7,691",2023,Healthcare in Australia,Australia,7691.0,2023,AUS,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+10,Austria,"7,884",2023,Healthcare in Austria,Austria,7884.0,2023,AUT,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+11,Azerbaijan,993,2023,Healthcare in Azerbaijan,Azerbaijan,993.0,2023,AZE,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+12,Bahamas,"2,316",2023,The Bahamas,Bahamas,2316.0,2023,BHS,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+14,Bangladesh,199,2023,Healthcare in Bangladesh,Bangladesh,199.0,2023,BGD,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+15,Barbados,"1,153",2023,Barbados,Barbados,1153.0,2023,BRB,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+16,Belarus,"2,193",2023,Healthcare in Belarus,Belarus,2193.0,2023,BLR,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+17,Belgium,"7,489",2023,Healthcare in Belgium,Belgium,7489.0,2023,BEL,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+18,Belize,573,2023,Healthcare in Belize,Belize,573.0,2023,BLZ,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+20,Bhutan,677,2023,Healthcare in Bhutan,Bhutan,677.0,2023,BTN,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+21,Bolivia,756,2023,Healthcare in Bolivia,Bolivia,756.0,2023,BOL,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+22,Bosnia and Herzegovina,"1,989",2023,Healthcare in Bosnia and Herzegovina,Bosnia and Herzegovina,1989.0,2023,BIH,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+24,Brazil,"2,070",2023,Healthcare in Brazil,Brazil,2070.0,2023,BRA,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+25,Brunei,"1,896",2023,Healthcare in Brunei,Brunei,1896.0,2023,BRN,fuzzy_manual_review,0.769,accepted after manual review,out_of_scope_region,K6b
+26,Bulgaria,"2,970",2023,Healthcare in Bulgaria,Bulgaria,2970.0,2023,BGR,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+29,Cambodia,350,2023,Healthcare in Cambodia,Cambodia,350.0,2023,KHM,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+31,Canada,"7,355",2023,Healthcare in Canada,Canada,7355.0,2023,CAN,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+35,Chile,"3,337",2023,Healthcare in Chile,Chile,3337.0,2023,CHL,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+36,China,"1,487",2023,Healthcare in China,China,1487.0,2023,CHN,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+37,Colombia,"1,709",2023,Healthcare in Colombia,Colombia,1709.0,2023,COL,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+40,Costa Rica,"1,928",2023,Healthcare in Costa Rica,Costa Rica,1928.0,2023,CRI,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+42,Croatia,"3,229",2023,Healthcare in Croatia,Croatia,3229.0,2023,HRV,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+43,Cuba,"2,575",2023,Healthcare in Cuba,Cuba,2575.0,2023,CUB,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+44,Cyprus,"4,538",2023,Healthcare in Cyprus,Cyprus,4538.0,2023,CYP,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+45,Czech Republic,"4,500",2023,Healthcare in Czech Republic,Czech Republic,4500.0,2023,CZE,fuzzy_manual_review,0.833,accepted after manual review,out_of_scope_region,K6b
+47,Denmark,"7,098",2023,Healthcare in Denmark,Denmark,7098.0,2023,DNK,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+49,Dominica,968,2023,Dominica,Dominica,968.0,2023,DMA,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+50,Dominican Republic,"1,169",2023,Healthcare in Dominican Republic,Dominican Republic,1169.0,2023,DOM,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+51,Timor-Leste,461,2023,Healthcare in Timor-Leste,Timor-Leste,461.0,2023,TLS,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+52,Ecuador,"1,238",2023,Healthcare in Ecuador,Ecuador,1238.0,2023,ECU,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+54,El Salvador,"1,176",2023,El Salvador,El Salvador,1176.0,2023,SLV,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+57,Estonia,"3,507",2023,Healthcare in Estonia,Estonia,3507.0,2023,EST,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+60,Fiji,548,2023,Fiji,Fiji,548.0,2023,FJI,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+61,Finland,"6,433",2023,Healthcare in Finland,Finland,6433.0,2023,FIN,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+62,France,"6,719",2023,Healthcare in France,France,6719.0,2023,FRA,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+65,Georgia,"1,679",2023,Healthcare in Georgia (country),Georgia,1679.0,2023,GEO,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+66,Germany,"8,306",2023,Healthcare in Germany,Germany,8306.0,2023,DEU,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+68,Greece,"3,454",2023,Healthcare in Greece,Greece,3454.0,2023,GRC,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+69,Grenada,880,2023,Grenada,Grenada,880.0,2023,GRD,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+70,Guatemala,935,2023,Guatemala,Guatemala,935.0,2023,GTM,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+73,Guyana,"1,339",2023,Healthcare in Guyana,Guyana,1339.0,2023,GUY,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+74,Haiti,105,2023,Healthcare in Haiti,Haiti,105.0,2023,HTI,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+75,Honduras,553,2023,Healthcare in Honduras,Honduras,553.0,2023,HND,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+76,Hungary,"2,875",2023,Healthcare in Hungary,Hungary,2875.0,2023,HUN,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+77,Iceland,"6,618",2023,Healthcare in Iceland,Iceland,6618.0,2023,ISL,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+78,India,346,2023,Healthcare in India,India,346.0,2023,IND,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+79,Indonesia,417,2023,Healthcare in Indonesia,Indonesia,417.0,2023,IDN,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+82,Ireland,"8,269",2023,Healthcare in Republic of Ireland,Ireland,8269.0,2023,IRL,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+84,Italy,"4,866",2023,Healthcare in Italy,Italy,4866.0,2023,ITA,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+85,Jamaica,869,2023,Jamaica,Jamaica,869.0,2023,JAM,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+86,Japan,"5,365",2023,Healthcare in Japan,Japan,5365.0,2023,JPN,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+88,Kazakhstan,"1,460",2023,Healthcare in Kazakhstan,Kazakhstan,1460.0,2023,KAZ,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+90,Kiribati,401,2023,Healthcare in Kiribati,Kiribati,401.0,2023,KIR,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+92,Kyrgyzstan,349,2023,Healthcare in Kyrgyzstan,Kyrgyzstan,349.0,2023,KGZ,exact_who_name,1.0,accepted (exact),out_of_scope_region,K6b
+93,Laos,123,2023,Healthcare in Laos,Laos,123.0,2023,LAO,alias_table,1.0,accepted (exact),out_of_scope_region,K6b
+94,Latvia,"3,034",2023,Healthcare in Latvia,Latvia,3034.0,2023,LVA,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+99,Lithuania,"3,523",2023,Healthcare in Lithuania,Lithuania,3523.0,2023,LTU,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+100,Luxembourg,"8,175",2023,Healthcare in Luxembourg,Luxembourg,8175.0,2023,LUX,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+103,Malaysia,"1,441",2023,Healthcare in Malaysia,Malaysia,1441.0,2023,MYS,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+104,Maldives,"2,288",2023,Healthcare in Maldives,Maldives,2288.0,2023,MDV,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+107,Marshall Islands,874,2023,Marshall Islands,Marshall Islands,874.0,2023,MHL,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+110,Mexico,"1,368",2023,Healthcare in Mexico,Mexico,1368.0,2023,MEX,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+111,Federated States of Micronesia,482,2023,Federated States of Micronesia,Federated States of Micronesia,482.0,2023,FSM,alias_table,1.0,accepted (exact),out_of_scope_region,K6b
+112,Moldova,"1,181",2023,Healthcare in Moldova,Moldova,1181.0,2023,MDA,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+113,Monaco,"9,797",2023,Healthcare in Monaco,Monaco,9797.0,2023,MCO,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+114,Mongolia,"1,109",2023,Healthcare in Mongolia,Mongolia,1109.0,2023,MNG,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+115,Montenegro,"2,908",2023,Healthcare in Montenegro,Montenegro,2908.0,2023,MNE,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+118,Myanmar,283,2023,Healthcare in Myanmar,Myanmar,283.0,2023,MMR,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+120,Nauru,"2,474",2023,Healthcare in Nauru,Nauru,2474.0,2023,NRU,alias_table,1.0,accepted (exact),out_of_scope_region,K6b
+121,Nepal,332,2023,Healthcare in Nepal,Nepal,332.0,2023,NPL,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+122,Netherlands,"7,727",2023,Healthcare in Netherlands,Netherlands,7727.0,2023,NLD,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+123,New Zealand,"5,531",2023,Healthcare in New Zealand,New Zealand,5531.0,2023,NZL,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+124,Nicaragua,689,2023,Healthcare in Nicaragua,Nicaragua,689.0,2023,NIC,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+127,North Macedonia,"1,808",2023,Healthcare in North Macedonia,North Macedonia,1808.0,2023,MKD,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+128,Norway,"9,523",2023,Healthcare in Norway,Norway,9523.0,2023,NOR,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+131,Palau,"1,857",2023,Palau,Palau,1857.0,2023,PLW,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+133,Panama,"3,318",2023,Healthcare in Panama,Panama,3318.0,2023,PAN,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+134,Papua New Guinea,133,2023,Papua New Guinea,Papua New Guinea,133.0,2023,PNG,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+135,Paraguay,"1,469",2023,Healthcare in Paraguay,Paraguay,1469.0,2023,PRY,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+136,Peru,956,2023,Healthcare in Peru,Peru,956.0,2023,PER,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+137,Philippines,560,2023,Healthcare in Philippines,Philippines,560.0,2023,PHL,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+138,Poland,"3,332",2023,Healthcare in Poland,Poland,3332.0,2023,POL,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+139,Portugal,"4,679",2023,Healthcare in Portugal,Portugal,4679.0,2023,PRT,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+141,Romania,"2,614",2023,Healthcare in Romania,Romania,2614.0,2023,ROU,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+142,Russia,"3,204",2023,Healthcare in Russia,Russia,3204.0,2023,RUS,alias_table,1.0,accepted (exact),out_of_scope_region,K6b
+144,Saint Kitts and Nevis,"1,936",2023,Saint Kitts and Nevis,Saint Kitts and Nevis,1936.0,2023,KNA,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+145,Saint Lucia,"1,228",2023,Healthcare in Saint Lucia,Saint Lucia,1228.0,2023,LCA,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+146,Saint Vincent and the Grenadines,908,2023,Saint Vincent and the Grenadines,Saint Vincent and the Grenadines,908.0,2023,VCT,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+147,Samoa,475,2023,Samoa,Samoa,475.0,2023,WSM,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+148,San Marino,"5,231",2023,Healthcare in San Marino,San Marino,5231.0,2023,SMR,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+152,Serbia,"2,303",2023,Healthcare in Serbia,Serbia,2303.0,2023,SRB,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+155,Singapore,"6,551",2023,Healthcare in Singapore,Singapore,6551.0,2023,SGP,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+156,Slovakia,"3,230",2023,Healthcare in Slovakia,Slovakia,3230.0,2023,SVK,exact_who_name,1.0,accepted (exact),out_of_scope_region,K6b
+157,Slovenia,"4,949",2023,Healthcare in Slovenia,Slovenia,4949.0,2023,SVN,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+158,Solomon Islands,153,2023,Healthcare in Solomon Islands,Solomon Islands,153.0,2023,SLB,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+161,South Korea,"4,798",2023,Healthcare in South Korea,South Korea,4798.0,2023,KOR,alias_table,1.0,accepted (exact),out_of_scope_region,K6b
+163,Spain,"4,935",2023,Healthcare in Spain,Spain,4935.0,2023,ESP,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+164,Sri Lanka,507,2023,Healthcare in Sri Lanka,Sri Lanka,507.0,2023,LKA,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+166,Suriname,"1,143",2023,Healthcare in Suriname,Suriname,1143.0,2023,SUR,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+167,Sweden,"7,512",2023,Healthcare in Sweden,Sweden,7512.0,2023,SWE,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+168,Switzerland,"10,602",2023,Healthcare in Switzerland,Switzerland,10602.0,2023,CHE,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+170,Tajikistan,364,2023,Healthcare in Tajikistan,Tajikistan,364.0,2023,TJK,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+172,Thailand,"1,067",2023,Healthcare in Thailand,Thailand,1067.0,2023,THA,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+174,Tonga,512,2023,Healthcare in Tonga,Tonga,512.0,2023,TON,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+175,Trinidad and Tobago,"2,244",2023,Healthcare in Trinidad and Tobago,Trinidad and Tobago,2244.0,2023,TTO,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+177,Turkey,"1,761",2023,Healthcare in Turkey,Turkey,1761.0,2023,TUR,fuzzy_manual_review,0.769,accepted after manual review,out_of_scope_region,K6b
+178,Turkmenistan,"1,264",2023,Healthcare in Turkmenistan,Turkmenistan,1264.0,2023,TKM,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+179,Tuvalu,"1,671",2023,Tuvalu,Tuvalu,1671.0,2023,TUV,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+181,Ukraine,"1,382",2021,Healthcare in Ukraine,Ukraine,1382.0,2021,UKR,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+183,United Kingdom,"6,362",2023,Healthcare in United Kingdom,United Kingdom,6362.0,2023,GBR,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+184,United States,"13,473",2023,Healthcare in United States,United States,13473.0,2023,USA,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+185,Uruguay,"3,135",2023,Healthcare in Uruguay,Uruguay,3135.0,2023,URY,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+186,Uzbekistan,749,2023,Healthcare in Uzbekistan,Uzbekistan,749.0,2023,UZB,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+187,Vanuatu,141,2023,Healthcare in Vanuatu,Vanuatu,141.0,2023,VUT,exact_wb_name,1.0,accepted (exact),out_of_scope_region,K6b
+188,Venezuela,112,2023,Healthcare in Venezuela,Venezuela,112.0,2023,VEN,fuzzy_manual_review,0.857,accepted after manual review,out_of_scope_region,K6b
+189,Vietnam,690,2023,Healthcare in Vietnam,Vietnam,690.0,2023,VNM,fuzzy_auto,0.933,accepted (score >= auto threshold),out_of_scope_region,K6b
