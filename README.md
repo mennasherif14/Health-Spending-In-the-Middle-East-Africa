@@ -114,4 +114,18 @@ All drawn with pandas plotting by `src/visualization.py` into `reports/figures/`
 * **Personal twist**: the instructor gives the parameter at the discussion, so it is not applied yet
   (`config.yaml -> project.personal_twist`). `docs/personal_twist_guide.md` shows how to apply each likely kind of twist
   offline and where the new numbers appear (`reports/run_summary.md`); four kinds were tested.
-* The first commits in this repository were pushed from one account; each member still has to commit the files they own.
+* The first commits in this repository were pushed from one account; each member still has to commit the files they own (section 8).
+
+## 8. Team roles
+
+| # | role | member (ID) | files owned |
+|---|---|---|---|
+| 1 | Files & profiling lead | علي حسن محمد حسن (931230185) | `src/ingest_worldbank.py`, `src/read_raw.py`, `src/manifest.py`, `src/profiling.py`, `data/raw/` + `MANIFEST.csv`, `reports/source_evaluation.md`, `reports/data_quality_report.md` |
+| 2 | API & integration lead | كريم حامد فهمى (931230215) | `src/ingest_who.py`, `src/http_client.py`, `src/integration.py`, `reports/integration_report.md`, `reports/source_comparison_report.md` |
+| 3 | Scraping & text lead | مروان اشرف حسن محمد (931230295) | `src/ingest_wikipedia.py`, `src/text_features.py`, `data/raw/html_cache/`, `data/reference/country_aliases.csv`, `tests/test_text_features.py` |
+| 4 | Cleaning lead | مصطفى سيد عبدالمالك (931230306) | `src/cleaning.py`, `src/country_mapping.py`, `src/tracking.py`, `data/reference/manual_country_review.csv`, `reports/cleaning_changelog.csv`, `reports/fuzzy_match_review.csv`, `data/rejected/`, `tests/test_cleaning.py`, `tests/test_raw_and_mapping.py` |
+| 5 | Dates & transformation lead | مصطفي وحيد عمر (931230311) | `src/dates.py`, `src/transform.py`, `src/analysis.py`, `src/visualization.py`, `reports/figures/`, `reports/visualization_notes.md`, `reports/analysis_summary.md`, `tests/test_dates.py` |
+| 6 | Validation & publishing lead | منة الله شريف عبدالفتاح عبدالرحمن (931230326) | `src/validation.py`, `src/pipeline.py`, `src/publish.py`, `src/reports.py`, `src/trace.py`, `src/config.py`, `src/logging_setup.py`, `main.py`, `ingest.py`, `config.yaml`, `schedule.md`, `README.md`, `data/final/`, `reports/validation_report.md`, `tests/test_validation.py` |
+
+Roles follow the ID order of the cover sheet (`docs/DSC412_Cover_Sheet_Project21.pdf`). Defense preparation for all members:
+`docs/defense_preparation.md`, `docs/pipeline_guide.md`; audit: `docs/requirements_traceability_matrix.md`, `docs/test_execution_summary.md`.
