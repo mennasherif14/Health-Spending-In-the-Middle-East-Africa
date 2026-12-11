@@ -1,0 +1,105 @@
+=== TRACE ZAF 2019 (South Africa) ===
+merge_status = both
+
+- che_pc_usd = 538.804  (source WHO)
+    raw: who_GHED_CHE_pc_US_SHA2011_20261211_p002.json: {'Id': 4586490, 'IndicatorCode': 'GHED_CHE_pc_US_SHA2011', 'SpatialDimType': 'COUNTRY', 'SpatialDim': 'ZAF', 'TimeDim': 2019, 'Dim1': None, 'Dim3': None, 'Value': '538.80', 'NumericValue': 538.80438232, 'Date': '2025-12-05T13:23:08.677+01:00'}
+    WB value = 538.804; WHO value = 538.804
+
+- che_pc_ppp = 1101.86  (source WB)
+    raw: wb_SH.XPD.CHEX.PP.CD_20261211.zip -> API_SH.XPD.CHEX.PP.CD_DS2_en_csv_v2_265799.csv, CSV line 269: South Africa / ZAF / SH.XPD.CHEX.PP.CD, column '2019' = '1101.85879152286'
+    WB value = 1101.86; WHO value = missing
+
+- gghe_share_che = 58.2071  (source WHO)
+    raw: who_GHED_GGHE-DCHE_SHA2011_20261211_p005.json: {'Id': 8908622, 'IndicatorCode': 'GHED_GGHE-DCHE_SHA2011', 'SpatialDimType': 'COUNTRY', 'SpatialDim': 'ZAF', 'TimeDim': 2019, 'Dim1': None, 'Dim3': None, 'Value': '58.21', 'NumericValue': 58.20708084, 'Date': '2025-12-05T13:23:08.677+01:00'}
+    WB value = 58.2071; WHO value = 58.2071
+
+- che_gdp_pct = 8.24653  (source WHO)
+    raw: who_GHED_CHEGDP_SHA2011_20261211_p001.json: {'Id': 2234016, 'IndicatorCode': 'GHED_CHEGDP_SHA2011', 'SpatialDimType': 'COUNTRY', 'SpatialDim': 'ZAF', 'TimeDim': 2019, 'Dim1': None, 'Dim3': None, 'Value': '8.25', 'NumericValue': 8.24652863, 'Date': '2025-12-05T13:23:08.677+01:00'}
+    WB value = 8.24653; WHO value = 8.24653
+
+- life_expectancy = 66.071  (source WB)
+    raw: wb_SP.DYN.LE00.IN_20261211.zip -> API_SP.DYN.LE00.IN_DS2_EN_csv_v2_257698.csv, CSV line 269: South Africa / ZAF / SP.DYN.LE00.IN, column '2019' = '66.071'
+    WB value = 66.071; WHO value = 65.7
+
+- under5_mortality = 34.3  (source WB)
+    raw: wb_SH.DYN.MORT_20261211.zip -> API_SH.DYN.MORT_DS2_en_csv_v2_259910.csv, CSV line 269: South Africa / ZAF / SH.DYN.MORT, column '2019' = '34.3'
+    WB value = 34.3; WHO value = 34.3296
+
+Change-log steps applied to this row: T1 (melt years to rows); T2 (WHO dates to UTC; year from TimeDim); C0-C5 / W1-W8 (record passed every WB/WHO filter); I1 (preferred source chosen per indicator); C7 (gap rule checked); A1 (constant 2023 US$)
+step      source                                                                                 column                                                                                rule
+  T1          WB                                                              year columns (che_pc_usd)                                          melt 66 year columns (1960-2025) into rows
+  T2         WHO                                                  Date, TimeDimensionBegin (che_pc_usd) parse explicit ISO formats with offsets and convert to UTC; year taken from TimeDim
+  I1      WB+WHO                                                                             che_pc_usd                                   use WHO (preferred); fall back to WB when missing
+  C7      WB+WHO che_pc_usd, che_pc_ppp, gghe_share_che, che_gdp_pct, life_expectancy, under5_mortality        linear interpolation of interior gaps <= 3 years; 0 longer gaps left missing
+  A1 WB deflator                                                                  che_pc_const_usd_2023                                 che_pc_usd x US GDP deflator[2023] / deflator[year]
+
+=== TRACE GIN 2003 (Guinea) ===
+merge_status = both
+
+- che_pc_usd = 25.6019  (source WHO)
+    raw: who_GHED_CHE_pc_US_SHA2011_20261211_p002.json: {'Id': 4470901, 'IndicatorCode': 'GHED_CHE_pc_US_SHA2011', 'SpatialDimType': 'COUNTRY', 'SpatialDim': 'GIN', 'TimeDim': 2003, 'Dim1': None, 'Dim3': None, 'Value': '25.60', 'NumericValue': 25.60194969, 'Date': '2025-12-05T13:23:08.677+01:00'}
+    WB value = 25.6019; WHO value = 25.6019
+
+- che_pc_ppp = 60.0167  (source WB)
+    raw: wb_SH.XPD.CHEX.PP.CD_20261211.zip -> API_SH.XPD.CHEX.PP.CD_DS2_en_csv_v2_265799.csv, CSV line 91: Guinea / GIN / SH.XPD.CHEX.PP.CD, column '2003' = '60.0166539803583'
+    WB value = 60.0167; WHO value = missing
+
+- gghe_share_che = 8.84567  (source WHO)
+    raw: who_GHED_GGHE-DCHE_SHA2011_20261211_p002.json: {'Id': 4387232, 'IndicatorCode': 'GHED_GGHE-DCHE_SHA2011', 'SpatialDimType': 'COUNTRY', 'SpatialDim': 'GIN', 'TimeDim': 2003, 'Dim1': None, 'Dim3': None, 'Value': '8.85', 'NumericValue': 8.84566975, 'Date': '2025-12-05T13:23:08.677+01:00'}
+    WB value = 8.84567; WHO value = 8.84567
+
+- che_gdp_pct = 4.77216  (source WHO)
+    raw: who_GHED_CHEGDP_SHA2011_20261211_p001.json: {'Id': 2918384, 'IndicatorCode': 'GHED_CHEGDP_SHA2011', 'SpatialDimType': 'COUNTRY', 'SpatialDim': 'GIN', 'TimeDim': 2003, 'Dim1': None, 'Dim3': None, 'Value': '4.77', 'NumericValue': 4.77216482, 'Date': '2025-12-05T13:23:08.677+01:00'}
+    WB value = 4.77216; WHO value = 4.77216
+
+- life_expectancy = 53.589  (source WB)
+    raw: wb_SP.DYN.LE00.IN_20261211.zip -> API_SP.DYN.LE00.IN_DS2_EN_csv_v2_257698.csv, CSV line 91: Guinea / GIN / SP.DYN.LE00.IN, column '2003' = '53.589'
+    WB value = 53.589; WHO value = 55.7
+
+- under5_mortality = 146.9  (source WB)
+    raw: wb_SH.DYN.MORT_20261211.zip -> API_SH.DYN.MORT_DS2_en_csv_v2_259910.csv, CSV line 91: Guinea / GIN / SH.DYN.MORT, column '2003' = '146.9'
+    WB value = 146.9; WHO value = 146.895
+
+Change-log steps applied to this row: T1 (melt years to rows); T2 (WHO dates to UTC; year from TimeDim); C0-C5 / W1-W8 (record passed every WB/WHO filter); I1 (preferred source chosen per indicator); C7 (gap rule checked); A1 (constant 2023 US$)
+step      source                                                                                 column                                                                                rule
+  T1          WB                                                              year columns (che_pc_usd)                                          melt 66 year columns (1960-2025) into rows
+  T2         WHO                                                  Date, TimeDimensionBegin (che_pc_usd) parse explicit ISO formats with offsets and convert to UTC; year taken from TimeDim
+  I1      WB+WHO                                                                             che_pc_usd                                   use WHO (preferred); fall back to WB when missing
+  C7      WB+WHO che_pc_usd, che_pc_ppp, gghe_share_che, che_gdp_pct, life_expectancy, under5_mortality        linear interpolation of interior gaps <= 3 years; 0 longer gaps left missing
+  A1 WB deflator                                                                  che_pc_const_usd_2023                                 che_pc_usd x US GDP deflator[2023] / deflator[year]
+
+=== TRACE ARE 2001 (United Arab Emirates) ===
+merge_status = both
+
+- che_pc_usd = 689.293  (source WHO)
+    raw: who_GHED_CHE_pc_US_SHA2011_20261211_p005.json: {'Id': 8604712, 'IndicatorCode': 'GHED_CHE_pc_US_SHA2011', 'SpatialDimType': 'COUNTRY', 'SpatialDim': 'ARE', 'TimeDim': 2001, 'Dim1': None, 'Dim3': None, 'Value': '689.29', 'NumericValue': 689.29278564, 'Date': '2025-12-05T13:23:08.677+01:00'}
+    WB value = 689.293; WHO value = 689.293
+
+- che_pc_ppp = 2206.91  (source WB)
+    raw: wb_SH.XPD.CHEX.PP.CD_20261211.zip -> API_SH.XPD.CHEX.PP.CD_DS2_en_csv_v2_265799.csv, CSV line 14: United Arab Emirates / ARE / SH.XPD.CHEX.PP.CD, column '2001' = '2206.90522908732'
+    WB value = 2206.91; WHO value = missing
+
+- gghe_share_che = 77.0104  (source WHO)
+    raw: who_GHED_GGHE-DCHE_SHA2011_20261211_p004.json: {'Id': 6920627, 'IndicatorCode': 'GHED_GGHE-DCHE_SHA2011', 'SpatialDimType': 'COUNTRY', 'SpatialDim': 'ARE', 'TimeDim': 2001, 'Dim1': None, 'Dim3': None, 'Value': '77.01', 'NumericValue': 77.01039886, 'Date': '2025-12-05T13:23:08.677+01:00'}
+    WB value = 77.0104; WHO value = 77.0104
+
+- che_gdp_pct = 2.48436  (source WHO)
+    raw: who_GHED_CHEGDP_SHA2011_20261211_p001.json: {'Id': 3488039, 'IndicatorCode': 'GHED_CHEGDP_SHA2011', 'SpatialDimType': 'COUNTRY', 'SpatialDim': 'ARE', 'TimeDim': 2001, 'Dim1': None, 'Dim3': None, 'Value': '2.48', 'NumericValue': 2.48436403, 'Date': '2025-12-05T13:23:08.677+01:00'}
+    WB value = 2.48436; WHO value = 2.48436
+
+- life_expectancy = 77.621  (source WB)
+    raw: wb_SP.DYN.LE00.IN_20261211.zip -> API_SP.DYN.LE00.IN_DS2_EN_csv_v2_257698.csv, CSV line 14: United Arab Emirates / ARE / SP.DYN.LE00.IN, column '2001' = '77.621'
+    WB value = 77.621; WHO value = 80.5
+
+- under5_mortality = 10.5  (source WB)
+    raw: wb_SH.DYN.MORT_20261211.zip -> API_SH.DYN.MORT_DS2_en_csv_v2_259910.csv, CSV line 14: United Arab Emirates / ARE / SH.DYN.MORT, column '2001' = '10.5'
+    WB value = 10.5; WHO value = 10.5399
+
+Change-log steps applied to this row: T1 (melt years to rows); T2 (WHO dates to UTC; year from TimeDim); C0-C5 / W1-W8 (record passed every WB/WHO filter); I1 (preferred source chosen per indicator); C7 (gap rule checked); A1 (constant 2023 US$)
+step      source                                                                                 column                                                                                rule
+  T1          WB                                                              year columns (che_pc_usd)                                          melt 66 year columns (1960-2025) into rows
+  T2         WHO                                                  Date, TimeDimensionBegin (che_pc_usd) parse explicit ISO formats with offsets and convert to UTC; year taken from TimeDim
+  I1      WB+WHO                                                                             che_pc_usd                                   use WHO (preferred); fall back to WB when missing
+  C7      WB+WHO che_pc_usd, che_pc_ppp, gghe_share_che, che_gdp_pct, life_expectancy, under5_mortality        linear interpolation of interior gaps <= 3 years; 0 longer gaps left missing
+  A1 WB deflator                                                                  che_pc_const_usd_2023                                 che_pc_usd x US GDP deflator[2023] / deflator[year]
+
