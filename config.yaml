@@ -8,10 +8,10 @@
 project:
   name: "Health Spending in the Middle East & Africa"
   slug: "health_spending_mea"
-  team: "team_XX"            # TODO: replace XX with the team number given by the instructor
-  # Personal twist parameter assigned by the instructor at the start of the
-  # semester. NOT PROVIDED YET - see README "Limitations". When it is known,
-  # record it here and apply it through the scope / window settings below.
+  team: null                 # team number, if the instructor assigns one
+  # Personal twist parameter given by the instructor at the discussion.
+  # NOT KNOWN YET - when it is given, write it here and apply it through the
+  # scope / years settings below (see docs/personal_twist_guide.md).
   personal_twist: null
 
 paths:
@@ -46,6 +46,8 @@ scope:
   # Set to [] to follow the World Bank classification exactly.
   exclude_iso3: ["AFG", "PAK", "MLT"]
   include_iso3: []       # extra ISO3 codes to force into scope
+  # Optional World Bank income-group filter (empty = all), e.g. ["Low income", "Lower middle income"]
+  income_groups: []
   focus_country: "EGY"
   # Egypt + 5 neighbours for Figure 1: the 4 countries/territories with a land
   # border (Libya, Sudan, Israel, Palestine/Gaza) + Saudi Arabia, Egypt's
@@ -102,8 +104,7 @@ wikipedia:
   page_url: "https://en.wikipedia.org/wiki/List_of_countries_by_total_health_expenditure_per_capita"
   robots_url: "https://en.wikipedia.org/robots.txt"
   # Wikimedia policy asks for a descriptive User-Agent with contact details.
-  # TODO: replace the e-mail with the team's real university address before refreshing.
-  user_agent: "HealthSpendingMEA-StudentProject/1.0 (university data wrangling course; contact: team_XX@university.edu)"
+  user_agent: "HealthSpendingMEA-StudentProject/1.0 (DSC 412 Data Wrangling course project; contact: mennash1114@gmail.com)"
   min_delay_seconds: 1.5   # >= 1 second between requests (ethics rule)
   timeout_seconds: 30
   max_retries: 4
