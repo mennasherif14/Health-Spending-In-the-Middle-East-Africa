@@ -39,7 +39,7 @@ Fresh-copy test = the submission folder copied without any generated output, a n
 | B4 | 3 random final rows traceable to raw records + change-log steps | `src/trace.py`, `*_raw_ref` columns | `--trace-random 3 --seed 2026` | ZAF 2019, GIN 2003, ARE 2001 traced to WB CSV line/column and WHO record Id (`docs/trace_examples_seed2026.txt`) | PASS |
 | B5 | Rejected is not deleted; raw = final + rejected | `publish.reconciliation`, checks 12-13 | validation | WB 53,575 = 43,955 + 9,620; WHO 59,313 = 51,282 + 8,031; Wiki 192 = 124 + 68 | PASS |
 | B6 | Personal twist parameter from instructor | `config.yaml -> project.personal_twist` | - | **parameter not provided to us**; placeholder only | NOT VERIFIED |
-| B7 | Git history from all 6 members | - | - | not a Git repository; history must be created by the members themselves (we do not fabricate commits) | NOT VERIFIED |
+| B7 | Git history from all 6 members | GitHub repository mennasherif14/Health-Spending-In-the-Middle-East-Africa | `git log` | 10 stage-by-stage commits from one account (2026-12-11); commits by the other 5 members must be made by them - none were faked | NOT VERIFIED |
 | B8 | Dead-source policy documented | `reports/source_evaluation.md`, `schedule.md` | read | all 3 sources live on 2026-12-11; WHO PPP indicator empty -> documented and replaced by WB PPP | PASS |
 | B9 | Ethics: robots.txt, User-Agent with contact, >= 1 s, download once, cache | `src/ingest_wikipedia.py` | code review + second `ingest.py` run | robots checked; UA in config; 1.5 s delay; 2nd run: "using cached page - live site NOT contacted" | PASS (contact e-mail is a placeholder - team must set it) |
 

@@ -24,6 +24,8 @@ compilation (OECD Health Statistics, own revision cycle, years 2020-2024 with ga
 ## 3. How to run
 
 ```bash
+git clone https://github.com/mennasherif14/Health-Spending-In-the-Middle-East-Africa.git
+cd Health-Spending-In-the-Middle-East-Africa
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
 pip install -r requirements.txt                          # tested with Python 3.13
 python main.py                                           # THE one command - offline, from data/raw/
@@ -110,8 +112,8 @@ All drawn with pandas plotting by `src/visualization.py` into `reports/figures/`
 * Correlations are associations across countries, not causal effects; GHED values for recent years are partly estimated by WHO.
 * The gap-filling rule is implemented and tested but filled 0 cells in this vintage; WHO's API currently has no PPP data.
 * **Not yet done by the team**: the instructor's *personal twist* parameter is not known yet (`config.yaml -> project.personal_twist`);
-  the team number (`team_XX`), the contact e-mail in the User-Agent and member names below must be filled in; Git history must be
-  built by each member committing their own files (this folder is not a Git repository).
+  the team number (`team_XX`), the contact e-mail in the User-Agent and member names below must be filled in; the first
+  commits in this repository were pushed from one account, so each member still has to commit the files they own (section 8).
 
 ## 8. Team roles
 

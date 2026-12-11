@@ -26,5 +26,5 @@ Defects found during testing and fixed before delivery
 5. Scope change not applied with `--from-stage clean` -> scope recomputed in the cleaning stage.
 6. GHED PPP indicator returned 0 records -> PPP taken from the World Bank and documented.
 
-Not tested / open: personal-twist parameter (not provided), Git history, real team e-mail in the User-Agent, Windows run
+Not tested / open: personal-twist parameter (not provided), commits from the other 5 members, real team e-mail in the User-Agent, Windows run
 (paths use `pathlib`, so it should work, but it was not executed on Windows).
