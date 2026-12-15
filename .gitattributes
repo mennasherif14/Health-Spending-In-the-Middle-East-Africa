@@ -1,0 +1,7 @@
+# Raw snapshots are hashed in data/raw/MANIFEST.csv: never convert their line endings
+# (Git for Windows would otherwise change LF to CRLF on checkout and break the hash check).
+data/raw/** -text
+*.zip binary
+*.png binary
+*.pdf binary
+*.xlsx binary
