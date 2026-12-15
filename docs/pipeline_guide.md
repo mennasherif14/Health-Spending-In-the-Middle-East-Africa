@@ -3,6 +3,8 @@
 Every member is questioned on their own part **and** must understand the whole pipeline. This page follows one value from
 the internet to the final CSV, then lists each stage with its file, input, output and the one thing to remember.
 
+Want to see every stage run with its output? Open `notebooks/pipeline_walkthrough.ipynb`.
+
 ## Two commands, two worlds
 
 ```

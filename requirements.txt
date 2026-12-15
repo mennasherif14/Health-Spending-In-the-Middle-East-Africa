@@ -9,3 +9,4 @@ openpyxl==3.1.5
 matplotlib==3.11.2
 PyYAML==6.0.3          # reads config.yaml
 pytest==9.1.1          # unit tests (python -m pytest)
+# optional, only to open notebooks/pipeline_walkthrough.ipynb:  pip install notebook
