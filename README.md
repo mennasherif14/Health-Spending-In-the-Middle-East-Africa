@@ -27,7 +27,7 @@ compilation (OECD Health Statistics, own revision cycle, years 2020-2024 with ga
 git clone https://github.com/mennasherif14/Health-Spending-In-the-Middle-East-Africa.git
 cd Health-Spending-In-the-Middle-East-Africa
 python -m venv .venv && source .venv/bin/activate      # Windows: .venv\Scripts\activate
-pip install -r requirements.txt                          # tested with Python 3.13
+pip install -r requirements.txt                          # tested with Python 3.11 and 3.13
 python main.py                                           # THE one command - offline, from data/raw/
 python -m pytest -q                                      # 60 unit tests
 ```

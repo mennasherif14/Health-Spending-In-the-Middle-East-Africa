@@ -1,6 +1,6 @@
-# Tested with Python 3.13 on Linux (2026-12-11). Install: pip install -r requirements.txt
+# Tested with Python 3.11 and 3.13 (2026-12-15); numpy 2.4.x because numpy 2.5 no longer supports Python 3.11. Install: pip install -r requirements.txt
 pandas==3.0.5
-numpy==2.5.3
+numpy==2.4.6
 requests==2.34.2
 urllib3>=2.0           # Retry with respect_retry_after_header (installed with requests)
 beautifulsoup4==4.15.0
