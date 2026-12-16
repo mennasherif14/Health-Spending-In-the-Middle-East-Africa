@@ -41,6 +41,9 @@ python -m pytest -q                                      # 60 unit tests
 * Step-by-step version with all outputs: `notebooks/pipeline_walkthrough.ipynb` runs the same `src/` code one stage at a
   time (offline) and shows each result, including the defense questions Q1-Q6. Open it with Jupyter or VS Code
   (`pip install notebook`). The graded one-command run is still `python main.py`; the pipeline does not depend on notebooks.
+* Interactive dashboard (Plotly Dash): `python dashboard.py`, then open http://127.0.0.1:8050. Six tabs (trends, country
+  comparison, spending vs outcomes, 10-year change, data quality, data table) read the outputs of the last `python main.py`
+  run, offline. It is an extra; the graded figures are the six pandas figures in `reports/figures/`.
 * Trace a final row to its raw records: `python main.py --trace EGY 2015`, or `python main.py --trace-random 3`.
 * Optional online step (refresh sources): `python ingest.py` (only missing sources), `python ingest.py --refresh`
   (new dated snapshots), `python ingest.py --sample 10` (download 10 WHO records per indicator into `data/sample_download/`,
